@@ -1,4 +1,8 @@
-Parsers turn strings of characters that follown syntax rules into meaningful data structures (like trees, JSON objects, ...).  
+Parsers are used everytime there is the need to turn strings of characters into meaningful data structures (like trees, JSON objects, ...).  
+Their emblematic use can be found programming language implementations (where they are part of compilers or interpreters).  
+But they essential in other domains as well:
+* In domain-specific languages,
+*
 
 **Rley** is a parser with the following features:
 - Implementation of the [Earley parsing algorithm](https://en.wikipedia.org/wiki/Earley_parser) that's enough to cope with with left-recursive rules or ambiguous grammars,
