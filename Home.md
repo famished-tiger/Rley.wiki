@@ -2,7 +2,7 @@ Parsers are used everytime there is the need to turn strings of characters into 
 Their emblematic use can be found in programming language implementations (where they are part of compilers or interpreters).  
 But they're essential in other uses as well:
 * In domain-specific languages,
-* Reading formatted text files (e.g. YAML, JSON,...).
+* Reading formatted text files (e.g. HTML, CSS, YAML, JSON,...).
 
 **Rley** is a parser with the following features:
 - Implementation of the [Earley parsing algorithm](https://en.wikipedia.org/wiki/Earley_parser)
