@@ -13,7 +13,7 @@ But they're essential in other uses as well:
 - Clean object-oriented design.
 
 Even if parsing algorithms isn't your prime concern, it is good to know that Earley parsers are capable to cope with any context-free grammars.  
-This includes ambiguous grammars, left- or -right recursive rules, ...
+This includes ambiguous grammars, left- or right- recursive rules, ...
 
 In fact, **Rley** is the only Earley parser written in Ruby that has been used in several open-source projects.
 
