@@ -9,6 +9,10 @@ TOML was chosen mainly for two reasons:
 
 ## How is the tutorial organized?
 Iteratively. We start with a limited subset of TOML, then with each iteration one expands the grammar, tokenizer and parser to cover more and more the language's intricacies.
+Each iteration follows the same flow:
+* First, the language grammar is updated,
+* Second, the tokenizer is expanded to cover additional tokens or their lexical variations
+* Third, the parser and more specifically the AST (Abstract Syntax Tree) construction is updated to cover changes in the grammar.
 
 ## Our challenge
 In the home page of the [TOML official site](https://toml.io/en/), a sample TOML document is displayed.  
