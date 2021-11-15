@@ -40,7 +40,10 @@ The source code for this first iteration is located [here](https://github.com/fa
 
 ## Initial grammar
 On paper, one could build a `Rley` grammar by hand with provided classes like `Grammar`, `Production`, `NonTerminal` and `Terminal`.\
-In practice, it is much more convenient to rely on the `Builder` design paper and its simple DSL to create our first grammar.
+In practice, it is much more convenient to rely on the `Builder` design pattern and its simple DSL to create our first grammar.
+Such a builder object can be created with the `Rley::grammar_builder` method. That new builder object takes a block code for its initialization and with it a grammar can be constructed.
+
+So here's our first TOML grammar (construction):
 
 ```ruby
 require 'rley'
@@ -51,7 +54,6 @@ builder = Rley::grammar_builder do
   add_terminals('BOOLEAN')
 
   # ... then with syntax rules
-  # First found rule is considered to be the top-level rule
   rule 'toml' => 'expr-list'
   rule 'expr-list' => 'expr-list expression'
   rule 'expr-list' => ''
