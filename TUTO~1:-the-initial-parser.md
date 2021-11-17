@@ -165,8 +165,37 @@ _(By the way, the tokenizer (scanner) written in `tomlrb` gem is very clean and 
 While the lack of lexical analysis capability with RGN could be seen as a shortcoming, keeping tokenizing and parsing as separate phases has a number of advantages:
 * Modularity,
 * No "whitespace noise" in grammar rules,
-* Scalability.
+* Scaleability.
 
 #### Modularity
+Consider the following scenario: TOML accepts additional string delimiters (say, like the %q or %Q string literals in Ruby). By keeping the tokenizer separate, one has just to change that part and leave the grammar and parser unchanged.
+In the same vein, suppose that TOML now accepts C-style block comments /* Some comment... */, as the tokenizer is typically desgined to leave out comments and non-significant spaces, that new comment style won't break the grammar nor the parser.
+
+#### No "whitespace noise" issue
+Remember the grammar rule from the official TOML documentation that specified the syntax of key-value pairs?\
+
+Here it is again:
+```abnf
+;; Key-Value pairs
+
+keyval = key keyval-sep val
+```
+One may wonder what's behind the `keyval-sep` symbol?\
+Well, the following rule:
+```abnf
+ keyval-sep = ws %x3D ws ; =
+```
+The `%x3D` entry is used in ABNF to represent the character with ASCII code 0x3D, that is the '=' sign.
+More interesting are the two 'ws' symbols: they refer to yet another rule that stands for "zero or more whitespaces".
+This kind of noise also appears in most PEG parsers because their "lexical" rules recognize whitspaces and happily propagate them to higher-level rules.
+This ends up with grammars spoiled by these noisy entries put in many places.\ 
+Indeed, think of a programming language and ask yourself where whitespaces could occur in the source code.\ 
+Well, the reply is: almost everywhere. The situation worsens even more if that language supports block codes, since they can occur in many places too...
+
+#### Scaleability
+With its capability to digest any context-free language, Rley was designed with potential use in NLP (Natural Language Processing) in mind. Given the sheer complexity of lexical analysis in that domain, it would be hopeless to combine the syntax rules with the ones from (morpho)lexical analysis.
+
+Enough self-justification, let's join the road to tokenizer implementation.
+
 
 
