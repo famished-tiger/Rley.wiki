@@ -195,7 +195,7 @@ Well, the reply is: almost everywhere. The situation is even worse if that langu
 #### Scaleability
 With its capability to digest any context-free language, Rley was designed with potential use in NLP (Natural Language Processing) in mind. Given the sheer complexity of lexical analysis in that domain, it would be hopeless to combine the syntax rules with the ones from (morpho)lexical analysis.
 
-Enough self-justification, let's join the road to tokenizer implementation.
+Enough self-justification, let's join the road to tokenizer implementation.  
 TODO
 
 
