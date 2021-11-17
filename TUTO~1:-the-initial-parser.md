@@ -187,7 +187,7 @@ Well, the following rule:
 ```
 The `%x3D` entry is used in ABNF to represent the character with ASCII code 0x3D, that is the '=' sign.
 More interesting are the two 'ws' symbols: they refer to yet another rule that stands for "zero or more whitespaces".
-This kind of noise also appears in most PEG parsers because their "lexical" rules recognize whitspaces and happily propagate them to higher-level rules.
+This kind of noise also appears in most PEG parsers because their "lexical" rules recognize whitespaces and happily propagate them to higher-level rules.
 This ends up with grammars spoiled by these noisy entries put in many places.  
 Indeed, think of a programming language and ask yourself where whitespaces could occur in the source code.  
 Well, the reply is: almost everywhere. The situation is even worse if that language supports block comments, since they could occur in many places too...
