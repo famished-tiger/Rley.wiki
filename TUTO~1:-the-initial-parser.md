@@ -152,4 +152,21 @@ Therefore, they can be translated in plain English as _"an expression list consi
 As we will discover later, RGN provides a convenient shorthand notation for repetition.
 
 ## Our first tokenizer
+Yes, I've to admit: for years, I wrote tokenizers (lexers, scanners, ...) by hand.\
+In Ruby, this is a relatively easy task thanks to the standard `StringScanner` library (more on this later).\
+Therefore, I decided not to include lexical analysis functionality in the grammar DSL.
+
+What? No built-in support for lexical rules in Rley?!!!\
+Yep.\
+This might come as a surprise for those that used PEG (Parsing Expression Grammar) library like Treetop, Parslet, Citrus, ...\
+But Rley is not the only kid in town that makes a strict delineation between tokenizing and parsing.  
+For instance, the most downloaded TOML library in Ruby is the `tomlrb` gem. That gem uses the Racc parsing library, and this parser generator assumes that the lexical analysis is performed elsewhere.\
+_(By the way, the tokenizer (scanner) written in `tomlrb` gem is very clean and demonstrate that there's nothing magic in writing a tokenizer)_.\
+While the lack of lexical analysis capability with RGN could be seen as a shortcoming, keeping tokenizing and parsing as separate phases has a number of advantages:
+* Modularity,
+* No "whitespace noise" in grammar rules,
+* Scalability.
+
+#### Modularity
+
 
