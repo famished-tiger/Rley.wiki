@@ -74,7 +74,7 @@ The DSL in use in the block relies on two principles:
 2. The first rule is considered as the main (i.e. top-level) rule.
 
 ### Declaring terminal symbols
-**Confusion Alert**: Do not confuse the phrase "(non)terminal symbol" with a Ruby symbos!\
+**Confusion Alert**: Do not confuse the phrase "(non)terminal symbol" with a Ruby symbol!\
 Here, the terminology from the formal language theory is in use and a symbol represents a basic unit in grammar rules.
 
 The `add_terminals` method can take a variable number of arguments.\
@@ -137,8 +137,19 @@ This results in less compact, more verbose grammar specifications than for other
 But as we will learn later, there are very good reasons to stick to a simple, uniform syntax for rule declarations.
 
 #### Recursive grammar rules
+The alert reader had surely spotted another occurrence of two OR-ed rules:
+```ruby
+  rule 'expr-list' => 'expr-list expression'
+  rule 'expr-list' => ''
+```
 
+That's correct. What makes these rules interesting are the following facts:
+* The first rule is a left-recursive rule: the symbol being defined (expr-list) appears in the rule body.
+* The second rule indicates that it succeeds without consuming an input token.
 
+These two rules form a frequent pattern used to implement a repetition of zero or more elements.  
+Therefore, they can be translated in plain English as _"an expression list consists of zero or more expressions"_.  
+As we will discover later, RGN provides a convenient shorthand notation for repetition.
 
 ## Our first tokenizer
 
