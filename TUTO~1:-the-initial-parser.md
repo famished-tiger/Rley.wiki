@@ -18,7 +18,7 @@ Our objective regarding **TOML** in this iteration will be quite modest: to be a
 title = "TOML Example"
 enabled = true
 ```
-In other words, we retain for the moment a couple of TOML features and leave the rest out:  
+In other words, we retain for the moment a couple of TOML features and leave the rest - ahem ... that's most of the language - out:  
 :white_check_mark: Comments \
 :white_check_mark: Key-value pairs (single)\
 :white_check_mark: Boolean type \
@@ -74,6 +74,9 @@ The DSL in use in the block relies on two principles:
 2. The first rule is considered as the main (i.e. top-level) rule.
 
 ### Declaring terminal symbols
+**Confusion Alert**: Do not confuse the phrase "(non)terminal symbol" with a Ruby symbos!\
+Here, the terminology from the formal language theory is in use and a symbol represents a basic unit in grammar rules.
+
 The `add_terminals` method can take a variable number of arguments.\
 So, the following line code:
 ```ruby
@@ -90,7 +93,52 @@ Good to know:
 * Terminal symbols can be declared in any order (i.e. Rley doesn't impose some ordering)
 * Terminal symbols can be any combination of upper or lower case characters. In the above example, we took the convention to write the terminal symbols with capital letters. There is nothing compulsory there, the purpose of this convention is to create a visual cue that helps us to distinguish between terminals and non-terminals. Feel free to follow any other style. Note however, like **Ruby**, Rley is case sensitive.
 * Any symbol that occurs in a grammar rule and that was not declared previously with `add_terminals`, is categorized as a non-terminal.
+* I tried to use as much as possible the symbol names from the official [TOML specification](https://toml.io/en/v1.0.0).
 
 
 ### Specifying grammar rules
-TODO
+Grammar/syntax rules are declared with the `rule` method which takes a Hash, and more precisely, a key-value pair.\
+The convention to use here is that:
+* The key (a String) represents the **head** of a production rule,
+* The value (a String) represents the **body** of that production rule. It consists of a (possibly empty) sequence of grammar symbols.
+
+To make things clearer, let's take an example.
+In the [TOML grammar](https://github.com/toml-lang/toml/blob/1.0.0/toml.abnf) from the official specification, there is a rule that determines the syntax of a TOML key/value pair:
+```abnf
+;; Key-Value pairs
+
+keyval = key keyval-sep val
+```
+_Note: The official documentation uses the ABNF format defined in [RFC 5234](https://www.ietf.org/rfc/rfc5234.txt)._\
+How would that same rule be recast in RGN (Rley Grammar Notation)?
+```ruby
+  # Key-Value pairs defined in RGN
+  rule 'keyval' => 'key keyval-sep val'
+```
+
+In fact, that rule is present in our grammar (with one symbol name difference):
+```ruby
+  rule 'keyval' => 'key EQUAL val'
+```
+That rule can be translated informally in English as follows:\
+_The syntax of a key/value pair in TOML consists of a key followed by an equal sign followed by a value._
+
+
+#### What, no or-bar (|) !!!?
+Looking back to the two last syntax rules from our grammar:
+```ruby
+  rule 'val' => 'BASIC-STRING'
+  rule 'val' => 'BOOLEAN'
+```
+one detects that they have the same head ('val').\
+This is the way in RGN to specify alternative rules. Here, for instance, the two rules can be read as _"a value can be a basic string or a boolean"_.\
+In other words, RGN doesn't have the or-bar (|)  shorthand notation.\
+This results in less compact, more verbose grammar specifications than for other parsing tools.\
+But as we will learn later, there are very good reasons to stick to a simple, uniform syntax for rule declarations.
+
+#### Recursive grammar rules
+
+
+
+## Our first tokenizer
+
