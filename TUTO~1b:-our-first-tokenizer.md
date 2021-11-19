@@ -1,14 +1,16 @@
-## Let's keep it separate...
+## Keep it separate...
 Yes, I've to admit: for years, I wrote tokenizers (lexers, scanners, ...) by hand.\
 In Ruby, this is a relatively easy task thanks to the standard `StringScanner` library (more on this later).\
 Therefore, I decided not to include lexical analysis functionality in the grammar DSL.
 
-What? No built-in support for lexical rules in Rley?!!!\
+_What? No built-in support for lexical rules in Rley?!!!_\
 Yep.\
 This might come as a surprise for those that used PEG (Parsing Expression Grammar) library like Treetop, Parslet, Citrus, ...\
 But Rley is not the only kid in town that makes a strict delineation between tokenizing and parsing.  
-For instance, the most downloaded TOML library in Ruby is the `tomlrb` gem. That gem uses the Racc parsing library, and this parser generator assumes that the lexical analysis is performed elsewhere.\
+For instance, the most downloaded TOML library in Ruby is the `tomlrb` gem. Internally, it uses the Racc parsing library, and this parser generator assumes that the lexical analysis is performed elsewhere.\
 _(By the way, the tokenizer -scanner- written in `tomlrb` gem is very clean and demonstrates that there's nothing magic in writing your own tokenizer)_.\
+
+
 While the lack of lexical analysis capability with RGN could be seen as a shortcoming, keeping tokenizing and parsing as separate components has a number of advantages:
 * Modularity,
 * No "whitespace noise" in grammar rules,
