@@ -40,7 +40,7 @@ The source code for this first iteration is located [here](https://github.com/fa
 
 ## Initial grammar
 On paper, one could build a `Rley` grammar by hand with provided classes like `Grammar`, `Production`, `NonTerminal` and `Terminal`.\
-In practice, it is much more convenient to rely on the **Builder** design pattern and its simple DSL to create our first grammar.\
+In practice, it is much more convenient to rely on the **Builder** design pattern to create our first grammar.\
 In that option, the grammar construction is a two-step process:
 1. Create a builder object with the `Rley::grammar_builder` method and provide it a block code that specifies the grammar to generate...
 2. ... then ask the builder object to generate the desired grammar.
@@ -69,9 +69,11 @@ end
 # Let's build a TOML grammar object
 TOMLGrammar = builder.grammar
 ```
-The DSL in use in the block relies on two principles:
+The DSL in the block relies on two principles:
 1. Terminal symbols are declared first with the `add_terminal` method before one specifies syntax rules;
 2. The first rule is considered as the main (i.e. top-level) rule.
+
+_Side note: we gave the DSL a pompuous name: the_ **Rley Grammar Notation**, **RGN** _in short_.
 
 ### Declaring terminal symbols
 **Confusion Alert**: Do not confuse the phrase "(non)terminal symbol" with a Ruby symbol!\
@@ -110,7 +112,7 @@ In the [TOML grammar](https://github.com/toml-lang/toml/blob/1.0.0/toml.abnf) fr
 keyval = key keyval-sep val
 ```
 _Note: The official documentation uses the ABNF format defined in [RFC 5234](https://www.ietf.org/rfc/rfc5234.txt)._\
-How would that same rule be recast in RGN (Rley Grammar Notation)?
+How would that same rule be recast in **RGN** (Rley Grammar Notation)?
 ```ruby
   # Key-Value pairs defined in RGN
   rule 'keyval' => 'key keyval-sep val'
@@ -131,8 +133,8 @@ Looking back to the two last syntax rules from our grammar:
   rule 'val' => 'BOOLEAN'
 ```
 one detects that they have the same head ('val').\
-This is the way in RGN to specify alternative rules. Here, for instance, the two rules can be read as _"a value can be a basic string or a boolean"_.\
-In other words, RGN doesn't have the or-bar (|)  shorthand notation.\
+This is the way in **RGN** to specify alternative rules. Here, for instance, the two rules can be read as _"a value can be a basic string or a boolean"_.\
+In other words, **RGN** doesn't have the or-bar (|)  shorthand notation.\
 This results in less compact, more verbose grammar specifications than for other parsing tools.\
 But as we will learn later, there are very good reasons to stick to a simple, uniform syntax for rule declarations.
 
@@ -149,53 +151,35 @@ That's correct. What makes these rules interesting are the following facts:
 
 These two rules form a frequent pattern used to implement a repetition of zero or more elements.  
 Therefore, they can be translated in plain English as _"an expression list consists of zero or more expressions"_.  
-As we will discover later, RGN provides a convenient shorthand notation for repetition.
+As we will discover later, **RGN** provides a convenient shorthand notation for repetition.
 
-## Our first tokenizer
-Yes, I've to admit: for years, I wrote tokenizers (lexers, scanners, ...) by hand.\
-In Ruby, this is a relatively easy task thanks to the standard `StringScanner` library (more on this later).\
-Therefore, I decided not to include lexical analysis functionality in the grammar DSL.
+## Recap
+To create a grammar, use the `Rley::grammar_builder` method. It takes a block code as argument and returns a `GrammarBuilder` object.
+```ruby
+builder = Rley::grammar_builder do
+  add_terminals('BOOLEAN', ...)
+  ...
 
-What? No built-in support for lexical rules in Rley?!!!\
-Yep.\
-This might come as a surprise for those that used PEG (Parsing Expression Grammar) library like Treetop, Parslet, Citrus, ...\
-But Rley is not the only kid in town that makes a strict delineation between tokenizing and parsing.  
-For instance, the most downloaded TOML library in Ruby is the `tomlrb` gem. That gem uses the Racc parsing library, and this parser generator assumes that the lexical analysis is performed elsewhere.\
-_(By the way, the tokenizer (scanner) written in `tomlrb` gem is very clean and demonstrate that there's nothing magic in writing a tokenizer)_.\
-While the lack of lexical analysis capability with RGN could be seen as a shortcoming, keeping tokenizing and parsing as separate phases has a number of advantages:
-* Modularity,
-* No "whitespace noise" in grammar rules,
-* Scaleability.
-
-#### Modularity
-Consider the following scenario: TOML accepts additional string delimiters (say, like the %q or %Q string literals in Ruby). By keeping the tokenizer separate, one has just to change that part and leave the grammar and parser unchanged.
-In the same vein, suppose that TOML now accepts C-style block comments /* Some comment... */, as the tokenizer is typically desgined to leave out comments and non-significant spaces, that new comment style won't break the grammar nor the parser.
-
-#### No "whitespace noise" issue
-Remember the grammar rule from the official TOML documentation that specified the syntax of key-value pairs?\
-
-Here it is again:
-```abnf
-;; Key-Value pairs
-
-keyval = key keyval-sep val
+  rule 'toml' => 'expr-list'
+  ...
+end
 ```
-One may wonder what's behind the `keyval-sep` symbol?\
-Well, the following rule:
-```abnf
- keyval-sep = ws %x3D ws ; =
+
+Use the **RGN** (Rley Grammar Notation) DSL inside the block code.\
+Basically, RGN consists of two methods: `add_terminals` and `rule`:
+1. `add_terminals` takes one or more String arguments. Each argument represents the name of a terminal symbol.
+2. `rule` accepts a key/value pair. The `key` (a String) is the head of the rule (i.e. the symbol being defined) and the `value` is a String consisting of a sequence of grammar symbols.
+
+In addition, **RGN** relies on two conventions:
+1. Terminal symbols are declared first with `add_terminals` before any call to the `rule` method.
+2. The first rule is the top-level (main) rule.
+
+Once, the `GrammarBuilder` object is instantiated, it can be used to create, in turn, the grammar (object):
+
+```ruby
+  my_grammar = builder.grammar # Returns a Rley::Syntax::Grammar object
 ```
-The `%x3D` entry is used in ABNF to represent the character with ASCII code 0x3D, that is the '=' sign.
-More interesting are the two 'ws' symbols: they refer to yet another rule that stands for "zero or more whitespaces".
-This kind of noise also appears in most PEG parsers because their "lexical" rules recognize whitespaces and happily propagate them to higher-level rules.
-This ends up with grammars spoiled by these noisy entries put in many places.  
-Indeed, think of a programming language and ask yourself where whitespaces could occur in the source code.  
-Well, the reply is: almost everywhere. The situation is even worse if that language supports block comments, since they could occur in many places too...
 
-#### Scaleability
-With its capability to digest any context-free language, Rley was designed with potential use in NLP (Natural Language Processing) in mind. Given the sheer complexity of lexical analysis in that domain, it would be hopeless to combine the syntax rules with the ones from (morpho)lexical analysis.
 
-Enough self-justification, let's join the road to tokenizer implementation.  
-TODO
 
 
