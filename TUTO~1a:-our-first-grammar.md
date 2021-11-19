@@ -91,7 +91,7 @@ could be equally be rewritten like this:
   add_terminals(BASIC-STRING')
 ```
 Good to know:
-* The arguments of `add_terminals` method are String objects, each one being a nome of a terminal grammar symbol.
+* The arguments of `add_terminals` method are String objects, each one being a name of a terminal grammar symbol.
 * Terminal symbols can be declared in any order (i.e. Rley doesn't impose some ordering)
 * Terminal symbols can be any combination of upper or lower case characters. In the above example, we took the convention to write the terminal symbols with capital letters. There is nothing compulsory there, the purpose of this convention is to create a visual cue that helps us to distinguish between terminals and non-terminals. Feel free to follow any other style. Note however, like **Ruby**, Rley is case sensitive.
 * Any symbol that occurs in a grammar rule and that was not declared previously with `add_terminals`, is categorized as a non-terminal.
