@@ -8,15 +8,15 @@ Yep.\
 This might come as a surprise for those that used PEG (Parsing Expression Grammar) library like Treetop, Parslet, Citrus, ...\
 But Rley is not the only kid in town that makes a strict delineation between tokenizing and parsing.  
 For instance, the most downloaded TOML library in Ruby is the `tomlrb` gem. That gem uses the Racc parsing library, and this parser generator assumes that the lexical analysis is performed elsewhere.\
-_(By the way, the tokenizer (scanner) written in `tomlrb` gem is very clean and demonstrates that there's nothing magic in writing a tokenizer)_.\
+_(By the way, the tokenizer -scanner- written in `tomlrb` gem is very clean and demonstrates that there's nothing magic in writing your own tokenizer)_.\
 While the lack of lexical analysis capability with RGN could be seen as a shortcoming, keeping tokenizing and parsing as separate components has a number of advantages:
 * Modularity,
 * No "whitespace noise" in grammar rules,
 * Scaleability.
 
 #### Modularity
-Consider the following scenario: TOML accepts additional string delimiters (say, like the %q or %Q string literals in Ruby). By keeping the tokenizer separate, one has just to change that part and leave the grammar and parser unchanged.
-In the same vein, suppose that TOML now accepts C-style block comments /* Some comment... */, as the tokenizer is typically desgined to leave out comments and non-significant spaces, that new comment style won't break the grammar nor the parser.
+Consider the following scenario: TOML accepts additional string delimiters (say, like the %q or %Q string literals in Ruby). By keeping the tokenizer separate, one has just to change that part and leave the grammar and parser unchanged.\
+In the same vein, suppose that TOML now accepts C-style block comments /* Some comment... */, as the tokenizer is typically desgined to leave out comments and non-significant spaces, that new comment style won't affect the grammar nor the parser.
 
 #### No "whitespace noise" issue
 Remember the grammar rule from the official TOML documentation that specified the syntax of key-value pairs?\
