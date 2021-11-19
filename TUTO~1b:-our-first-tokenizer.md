@@ -45,4 +45,15 @@ Well, the reply is: almost everywhere. The situation is even worse if that langu
 With its capability to digest any context-free language, Rley was designed with potential use in NLP (Natural Language Processing) in mind. Given the sheer complexity of lexical analysis in that domain, it would be hopeless to combine the syntax rules with the ones from (morpho)lexical analysis.
 
 Enough self-justification, let's join the road to tokenizer implementation.  
-TODO
+
+## The StringScanner library
+The `StringScanner` class is part of the standard Ruby library. For unclear reasons, it is relatively little within the Ruby community.
+That's rather unfortunate since it is very helpful when one has to perform analysis of formatted text files.
+
+
+## Requirements for the tokenizer
+In the previous installment, we defined the grammar for a very limited subset of TOML.\
+In that grammar the following terminal symbols were declared: 'UNQUOTED-KEY', 'EQUAL', 'BASIC-STRING', and 'BOOLEAN'.\
+So these must be recognized by the tokenizer. In addition, comments and non-significant whitespaces should be left out.
+
+
