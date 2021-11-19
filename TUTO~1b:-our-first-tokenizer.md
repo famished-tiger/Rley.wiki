@@ -52,6 +52,7 @@ That's rather unfortunate since it is very helpful when one has to perform analy
 The irony is that communities of other programming languages are implementing similar libraries explicitly based on `StringScanner` like [Javascript](https://www.npmjs.com/package/stringscan), [PHP](https://php-download.com/package/hfig/mapi/file/src/MAPI/OLE/RTF/StringScanner.php). Python people are missing [it](https://www.py4u.net/discuss/1664501).
 
 Besides the standard documentation, here are a couple of intros on StringScanner:\
+[appsignal](https://blog.appsignal.com/2019/03/05/stringscanner.html)\
 [devto](https://dev.to/appsignal/rubys-hidden-gems-stringscanner-44i1)\
 [runebook](https://runebook.dev/en/docs/ruby/stringscanner)\
 [Geeks4geeks](https://www.geeksforgeeks.org/ruby-stringscanner-scan-function/)  
@@ -59,6 +60,9 @@ Besides the standard documentation, here are a couple of intros on StringScanner
 ## Requirements for the tokenizer
 In the previous installment, we defined the grammar for a very limited subset of TOML.\
 In that grammar the following terminal symbols were declared: 'UNQUOTED-KEY', 'EQUAL', 'BASIC-STRING', and 'BOOLEAN'.\
-So these must be recognized by the tokenizer. In addition, comments and non-significant whitespaces should be left out.
-
+So these must be recognized by the tokenizer. In addition, comments and non-significant whitespaces should be left out.\
+Last but not least, the Earley parser implemented in Rley gem expects from a tokenizer a sequence of `Token` or `Literal` objects.
+* The `Lexical::Literal` class is a specialization of the `Lexical::Token` class. It embeds the additional attribute `value`. 
+  `Literal` objects must be use when a token carries a data value (e.g. a string literal) or has a variable form ("spelling").
+* `Lexical::Token` objects correspond to lexical elements that have a fixed form (they consist of a fixed sequence of characters).
 
