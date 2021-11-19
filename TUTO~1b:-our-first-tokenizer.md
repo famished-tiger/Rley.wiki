@@ -49,6 +49,11 @@ Enough self-justification, let's join the road to tokenizer implementation.
 ## The StringScanner library
 The `StringScanner` class is part of the standard Ruby library. For unclear reasons, it is relatively unknown within the community.
 That's rather unfortunate since it is very helpful when one has to perform analysis of formatted text files.
+The irony is that communities of other programming languages are implementing similar libraries explicitly based on `StringScanner` like [Javascript](https://www.npmjs.com/package/stringscan), [PHP](https://php-download.com/package/hfig/mapi/file/src/MAPI/OLE/RTF/StringScanner.php). Python people are missing [it](https://www.py4u.net/discuss/1664501).
+
+Besides the standard documentation, here are a couple of pages about StringScanner:
+[runebook](https://runebook.dev/en/docs/ruby/stringscanner)
+[Geeks4geeks](https://www.geeksforgeeks.org/ruby-stringscanner-scan-function/)
 
 
 ## Requirements for the tokenizer
