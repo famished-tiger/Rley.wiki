@@ -1,4 +1,4 @@
-## Let's do it by hand
+## Let's keep it separate...
 Yes, I've to admit: for years, I wrote tokenizers (lexers, scanners, ...) by hand.\
 In Ruby, this is a relatively easy task thanks to the standard `StringScanner` library (more on this later).\
 Therefore, I decided not to include lexical analysis functionality in the grammar DSL.
