@@ -47,7 +47,7 @@ With its capability to digest any context-free language, Rley was designed with 
 Enough self-justification, let's join the road to tokenizer implementation.  
 
 ## The StringScanner library
-The `StringScanner` class is part of the standard Ruby library. For unclear reasons, it is relatively little within the Ruby community.
+The `StringScanner` class is part of the standard Ruby library. For unclear reasons, it is relatively unknown within the community.
 That's rather unfortunate since it is very helpful when one has to perform analysis of formatted text files.
 
 
