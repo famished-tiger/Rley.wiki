@@ -35,7 +35,7 @@ Well, the following rule:
  keyval-sep = ws %x3D ws ; =
 ```
 The `%x3D` entry is used in ABNF to represent the character with ASCII code 0x3D, that is the '=' sign.\
-What's more interesting are the two 'ws' symbols: they refer to yet another rule that stands for "zero or more whitespaces".
+But what's more interesting are the two 'ws' symbols: they refer to yet another rule that stands for "zero or more whitespaces".
 This kind of noise also appears in most PEG parsers because their "lexical" rules recognize whitespaces and happily propagate them to higher-level rules.
 This ends up with grammars spoiled by these noisy entries put in many places.  
 Indeed, think of a programming language and ask yourself where whitespaces could occur in the source code.  
@@ -44,25 +44,40 @@ Well, the reply is: almost everywhere. The situation is even worse if that langu
 #### Scaleability
 With its capability to digest any context-free language, Rley was designed with potential use in NLP (Natural Language Processing) in mind. Given the sheer complexity of lexical analysis in that domain, it would be hopeless to combine the syntax rules with the ones from (morpho)lexical analysis.
 
-Enough self-justification, let's join the road to tokenizer implementation.  
+Enough self-justification, let's join the road to tokenizer implementation.
 
 ## The StringScanner library
 The `StringScanner` class is part of the standard Ruby library. For unclear reasons, it is relatively unknown within the community.
 That's rather unfortunate since it is very helpful when one has to perform analysis of formatted text files.
 The irony is that communities of other programming languages are implementing similar libraries explicitly based on `StringScanner` like [Javascript](https://www.npmjs.com/package/stringscan), [PHP](https://php-download.com/package/hfig/mapi/file/src/MAPI/OLE/RTF/StringScanner.php). Python people are missing [it](https://www.py4u.net/discuss/1664501).
 
-Besides the standard documentation, here are a couple of intros on StringScanner:\
+Besides the standard documentation, here are some intros on StringScanner:\
 [appsignal](https://blog.appsignal.com/2019/03/05/stringscanner.html)\
 [devto](https://dev.to/appsignal/rubys-hidden-gems-stringscanner-44i1)\
 [runebook](https://runebook.dev/en/docs/ruby/stringscanner)\
-[Geeks4geeks](https://www.geeksforgeeks.org/ruby-stringscanner-scan-function/)  
+[Geeks4geeks](https://www.geeksforgeeks.org/ruby-stringscanner-scan-function/)
 
 ## Requirements for the tokenizer
 In the previous installment, we defined the grammar for a very limited subset of TOML.\
 In that grammar the following terminal symbols were declared: 'UNQUOTED-KEY', 'EQUAL', 'BASIC-STRING', and 'BOOLEAN'.\
-So these must be recognized by the tokenizer. In addition, comments and non-significant whitespaces should be left out.\
-Last but not least, the Earley parser implemented in Rley gem expects from a tokenizer a sequence of `Token` or `Literal` objects.
-* The `Lexical::Literal` class is a specialization of the `Lexical::Token` class. It embeds the additional attribute `value`. 
+So these must be recognized by the tokenizer. First requirement.  
+As a second requiremet, comments and non-significant whitespaces should obviously be left out.\
+Last but not least, the parser in Rley gem expects from a tokenizer a sequence of `Token` or `Literal` objects.
+* The `Lexical::Literal` class is a specialization of the `Lexical::Token` class. It embeds the additional attribute `value`.
   `Literal` objects must be use when a token carries a data value (e.g. a string literal) or has a variable form ("spelling").
-* `Lexical::Token` objects correspond to lexical elements that have a fixed form (they consist of a fixed sequence of characters).
+* `Lexical::Token` objects correspond to lexical elements that have a fixed form (they consist of a fixed sequence of characters).\
+
+So for the following TOML input:
+```toml
+  # TOML document
+
+  title = "TOML Example"
+```
+
+The tokenizer is expected to generate a sequence of tokens like this:
+
+![](https://github.com/famished-tiger/Rley/blob/master/www/iter_1b_token_stream.svg)
+
+
+
 
