@@ -90,5 +90,18 @@ As `StringScanner` uses regular expressions it may be convenient to recast the r
 | BOOLEAN      | /true\|false/      | make a Literal object  |
 | UNQUOTED-KEY | /[A-Za-z0-9\-_]+/  | make a Literal object  |
 
+Some the above regex were derived from the official TOML specification.
 
+## The TOMLTokenizer class
+
+The class implementation begin unsurprisingly as follows:
+```ruby
+class TOMLTokenizer
+  PATT_BOOLEAN = /true|false/.freeze
+  PATT_COMMENT = /#[^\r\n]*/.freeze
+  PATT_NEWLINE = /(?:\r\n)|\r|\n/.freeze
+  PATT_SINGLE_CHAR = /[=]/.freeze # Single delimiter or separator character
+  PATT_UNQUOTED_KEY = /[A-Za-z0-9\-_]+/.freeze
+  PATT_WHITESPACE = /[ \t\f]+/.freeze
+```
 
