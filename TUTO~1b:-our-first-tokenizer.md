@@ -94,7 +94,7 @@ Some the above regex were derived from the official TOML specification.
 
 ## The TOMLTokenizer class
 
-The class implementation begin unsurprisingly as follows:
+The class implementation begins unsurprisingly as follows:
 ```ruby
 class TOMLTokenizer
   PATT_BOOLEAN = /true|false/.freeze
@@ -104,4 +104,8 @@ class TOMLTokenizer
   PATT_UNQUOTED_KEY = /[A-Za-z0-9\-_]+/.freeze
   PATT_WHITESPACE = /[ \t\f]+/.freeze
 ```
+After these regex constants, a number of instance variables are declared. They are used for keeping track of the StringScanner object, line and column numbers and the current state of the tokenizer.
+
+The core processing of a `TOMLTokenizer` object lies in the `_next_token` private method.
+
 
