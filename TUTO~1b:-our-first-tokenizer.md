@@ -78,6 +78,17 @@ The tokenizer is expected to generate a sequence of tokens like this:
 
 ![](https://github.com/famished-tiger/Rley/blob/master/www/iter_1b_token_stream.svg)
 
+As `StringScanner` uses regular expressions it may be convenient to recast the requirements in a tabular format:
+
+| token        | regex              | action                 |
+|------------  |--------------------|------------------------|
+| newline      | /(?:\r\n)\|\r\|\n/ | increment lineno; skip |
+| whitespace   | /[ \t\f]+/         | skip                   |
+| comment      | /#[^\r\n]*/        | skip                   |
+| EQUAL        | /#[=]/             | make a Token object    |
+| BASIC-STRING | /"[^"]*"/          | make a Literal object  |
+| BOOLEAN      | /true\|false/      | make a Literal object  |
+| UNQUOTED-KEY | /[A-Za-z0-9\-_]+/  | make a Literal object  |
 
 
 
