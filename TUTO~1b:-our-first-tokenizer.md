@@ -157,6 +157,7 @@ Now comes the real nitty gritty details:
 ```
 After all, the code is a relatively straitforward translation of the table in the requirements section.\
 Only the case of the EQUAL token requires a short explanation: the class variable `@@lexeme2name` refers to a Hash.
-This Hash object translate the '=' character into the 'EQUAL' string. This sounds a bit overkill, but we know that TOML defines other single character tokens.
+This Hash object translates the '=' character into the 'EQUAL' string. This sounds a bit overkill, but we know that TOML defines other single character tokens.
 
+This concludes the tokenizer part, now it's time to create our parser.
 
