@@ -77,8 +77,63 @@ The second method, does the much demanded parsing:
 ```
 
 Except for the error handling, the method bears some resemblance with the demo script of the recognizer.\
-But the real magic is the call `engine.convert(result)`: this the step where the `GFGParsing` object is translated into a parse tree.
+But the real magic occurs with the call `engine.convert(result)`: this is the step where the `GFGParsing` object is translated into a parse tree.
 
+### Running the parser
+The file `toml_demo.rb` is little script that visualizes the generated parse tree:
+```ruby
+require_relative 'toml_parser'
 
+# Sample TOML document to parse
+toml_doc = <<-TOML
+# This is a TOML document
 
+title = "TOML Example"
+enabled = true
+TOML
+
+parser = TOMLParser.new
+ptree = parser.parse(toml_doc)
+
+# Let's create a parse tree visitor
+visitor = parser.engine.ptree_visitor(ptree)
+
+# Let's create a formatter that will render the parse tree with characters
+renderer = Rley::Formatter::Asciitree.new($stdout)
+
+# Subscribe the formatter to the visitor's event and launch the visit
+renderer.render(visitor)
+```
+
+The last three expressions in the script are all that is needed to visualize the parse tree:
+1. One creates a parse tree visitor;
+2. A formatter object is told to emit its ASCII rendering output to `stdout`;
+3. The formatter generates the output as a side-effect of the visit of the parse tree by the visitor.
+
+This time, the output should look as follows:
+
+```bash
+toml
++-- expr-list
+    +-- expr-list
+    |   +-- expr-list
+    |   +-- expression
+    |       +-- keyval
+    |           +-- key
+    |           |   +-- UNQUOTED-KEY: 'title'
+    |           +-- EQUAL: '='
+    |           +-- val
+    |               +-- BASIC-STRING: '"TOML Example"'
+    +-- expression
+        +-- keyval
+            +-- key
+            |   +-- UNQUOTED-KEY: 'enabled'
+            +-- EQUAL: '='
+            +-- val
+                +-- BOOLEAN: 'true'
+```
+
+The parse trees that Rley generates by default (i.e. without customization) is called an **Abstract Syntax Tree** (AST).
+
+### About AST
 TODO
