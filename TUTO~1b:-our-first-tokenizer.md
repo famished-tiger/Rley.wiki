@@ -52,10 +52,10 @@ That's rather unfortunate since it is very helpful when one has to perform analy
 The irony is that communities of other programming languages are implementing similar libraries explicitly based on `StringScanner` like [Javascript](https://www.npmjs.com/package/stringscan), [PHP](https://php-download.com/package/hfig/mapi/file/src/MAPI/OLE/RTF/StringScanner.php). Python people are missing [it](https://www.py4u.net/discuss/1664501).
 
 Besides the standard documentation, here are some intros on StringScanner:\
-[appsignal](https://blog.appsignal.com/2019/03/05/stringscanner.html)\
-[devto](https://dev.to/appsignal/rubys-hidden-gems-stringscanner-44i1)\
-[runebook](https://runebook.dev/en/docs/ruby/stringscanner)\
-[Geeks4geeks](https://www.geeksforgeeks.org/ruby-stringscanner-scan-function/)
+<https://blog.appsignal.com/2019/03/05/stringscanner.html)>\
+<https://dev.to/appsignal/rubys-hidden-gems-stringscanner-44i1>\
+<https://runebook.dev/en/docs/ruby/stringscanner>\
+<https://www.geeksforgeeks.org/ruby-stringscanner-scan-function/>
 
 ## Requirements for the tokenizer
 In the previous installment, we defined the grammar for a very limited subset of TOML.\
@@ -94,6 +94,8 @@ Some the above regex were derived from the official TOML specification.
 
 ## The TOMLTokenizer class
 
+The source code can be found [here](https://github.com/famished-tiger/Rley/tree/master/tutorial/TOML/iter_1).
+
 The class implementation begins unsurprisingly as follows:
 ```ruby
 class TOMLTokenizer
@@ -106,6 +108,55 @@ class TOMLTokenizer
 ```
 After these regex constants, a number of instance variables are declared. They are used for keeping track of the StringScanner object, line and column numbers and the current state of the tokenizer.
 
-The core processing of a `TOMLTokenizer` object lies in the `_next_token` private method.
+The core processing of a `TOMLTokenizer` object lies in the `_next_token` private method.\
+Let's dive into the initial part of the method's body:
+```ruby
+  def _next_token
+    token = nil
+
+    until scanner.eos? || token
+      nl_found = scanner.skip(PATT_NEWLINE)
+      if nl_found
+        next_line
+        next
+      end
+```
+A couple of comments here:
+* the `token` records the next token found in the the input that will be returned to the parser.
+* the `until` loop is necessary in order to process combination of newlines, whitespaces and comments.
+* if one detects a newline, we skip it, increment the line number and restart a loop iteration.
+
+Now comes the real nitty gritty details:
+```ruby
+      token = case state
+        when :default
+          next if scanner.skip(PATT_WHITESPACE) # Skip whitespaces
+
+          curr_ch = scanner.peek(1)
+
+          if curr_ch == '#'
+            # Start of comment detected...
+            scanner.skip(PATT_COMMENT) # Skip line comment
+            next
+          elsif curr_ch == '"'
+            # Start of string detected...
+            build_string_token
+          elsif (lexeme = scanner.scan(PATT_SINGLE_CHAR))
+            build_token(@@lexeme2name[curr_ch], lexeme)
+          elsif (lexeme = scanner.scan(PATT_BOOLEAN))
+            build_token('BOOLEAN', lexeme)
+          elsif (lexeme = scanner.scan(PATT_UNQUOTED_KEY))
+            build_token('UNQUOTED-KEY', lexeme)
+          else # Unknown token
+            col = scanner.pos - @line_start + 1
+            _erroneous = curr_ch.nil? ? '' : scanner.scan(/./)
+            raise ScanError, "Error: [line #{lineno}:#{col}]: Unexpected character."
+          end
+      end # case state
+    end # until
+```
+After all, the code is a relatively straitforward translation of the table in the requirements section.\
+Only the case of the EQUAL token requires a short explanation: the class variable `@@lexeme2name` refers to a Hash.
+This Hash object translate the '=' character into the 'EQUAL' string. This sounds a bit overkill, but we know that TOML defines other single character tokens.
 
 
