@@ -41,7 +41,7 @@ What we need to get a _real_ parser is a component that translates the chart obj
 This is a responsibility of the class `Rley::Engine`: it acts as a facade interface that simplifies the use of the lower-level Rley classes.
 So we are ready to start implementing the parser.
 
-## At least, a parser!
+## At last, a parser!
 The `TOMLParser` class defines two methods only.
 
 First, the constructor:
