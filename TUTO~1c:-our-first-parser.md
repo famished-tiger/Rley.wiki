@@ -135,8 +135,21 @@ toml
 
 The parse trees that Rley generates by default (i.e. without customization) is called an **Abstract Syntax Tree** (AST).
 
-## About AST
-### The key ingredients
+## About ASTs
+As its name implies, an AST is a tree-like data structure. It is a representation of the input string structured along the grammar rules used by the parser during its syntactic analysis.
+
+### The key AST ingredients
+The following class diagram displays the classes with their relationships that are used in implementing ASTs.
 
 ![](https://github.com/famished-tiger/Rley/blob/master/www/ast_classes.svg)
 
+In plain English:
+* The `ParseTree` class acts as a facade object that merely points to the root node of the AST parse tree.
+* The `TerminalNode` class represents the leaf nodes of the tree. This kind of node is associated with terminal symbols
+* The `NonTerminalNode` class represents the parent nodes of the tree. This kind of node is associated with non-terminal symbols. The child nodes - **subnodes** -  correspond to the right-hand symbols of the rule used to parse the parent node.
+* Both `TerminalNode` and `NonTerminalNode` are both subclasses of the `ParseTreeNode` class
+* All the displayed classes have an `accept` method that is used to implement the **Visitor** design pattern.
+
+### How Rley builds ASTs
+
+TODO
