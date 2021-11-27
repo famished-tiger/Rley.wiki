@@ -1,9 +1,9 @@
 # From recognizer to parser
 
 ## It's a recognizer!
-Don't tell anyone. Contrary to what you might think, the class `Rley::Parser::GFGEarleyParser` isn't a parser!\
-This class implements the Earley parsing algorithm which is basically a **recognizer**. A recognizer, tells you  whether or not a given input is syntactically valid.\
-_(By the way, many introductions on Earley parsing on the [Internet](https://en.wikipedia.org/wiki/Earley_parser) or in compiler textbooks describe the recognizer part only)._\
+Don't tell anyone. Contrary to what you might think, the `Rley::Parser::GFGEarleyParser` class isn't a parser!\
+It implements the Earley parsing algorithm which is basically a **recognizer**. A recognizer, tells you  whether or not a given input is syntactically valid.\
+_(By the way, most introductions on Earley parsing on the [Internet](https://en.wikipedia.org/wiki/Earley_parser) or in compiler textbooks describe the recognizer part only)._\
 A **parser** goes a step beyond, not only it check whether the input complies to the grammar rules, it builds a **useful** data representation of the parse result (mostly a **parse tree**).
 
 
@@ -38,8 +38,8 @@ For the curious, the `result` variable in the above script is assigned a `Rley::
 That, in turn, contains a `Rley::Parser::GFGChart` object; such a chart object can become very complex for long input and its manipulation requires a deep understanding of the Earley algorithm.
 
 What we need to get a _real_ parser is a component that translates the chart object into a parse tree.\
-This is a responsibility of the class `Rley::Engine`: it acts as a facade interface that simplifies the use of the lower-level Rley classes.
-So we are ready to start implementing the parser.
+This is a responsibility of the class `Rley::Engine`: it acts as a facade interface that simplifies the use of the lower-level Rley classes.\
+So we are ready to implement the parser.
 
 ## At last, a parser
 The `TOMLParser` class defines two methods only.
@@ -145,11 +145,18 @@ The following class diagram displays the classes with their relationships that a
 
 In plain English:
 * The `ParseTree` class acts as a facade object that merely points to the root node of the AST parse tree.
-* The `TerminalNode` class represents the leaf nodes of the tree. This kind of node is associated with terminal symbols
+* The `TerminalNode` class represents the leaf nodes of the tree. As its name implies, this kind of node is associated with terminal symbols
 * The `NonTerminalNode` class represents the parent nodes of the tree. This kind of node is associated with non-terminal symbols. The child nodes - **subnodes** -  correspond to the right-hand symbols of the rule used to parse the parent node.
-* Both `TerminalNode` and `NonTerminalNode` are both subclasses of the `ParseTreeNode` class
+* Both `TerminalNode` and `NonTerminalNode` are both subclasses of the `ParseTreeNode` class.
 * All the displayed classes have an `accept` method that is used to implement the **Visitor** design pattern.
 
-### How Rley builds ASTs
+### How does Rley build ASTs ?
 
-TODO
+**After a successful parse**, Rley walks over the raw parse results embodied in a `Rley::Parser::GFGParsing` object.\
+The "walking" proceeds **backwards** from the success end state and examines the predecessors of that state, and so on...  
+While walking from one entry to another, a walk event is emitted and delivered to one (or more) subscribers (Publisher-Subscriber pattern).  
+One such subscriber - selected by default by Rley - is a `Rley::ParseRep::ASTBaseBuilder` instance.  
+The mission of this object is to construct the Abstract Syntax Tree and the construction process is detailed now.
+
+### Outlining the AST construction process
+
