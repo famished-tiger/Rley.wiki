@@ -177,7 +177,7 @@ The AST construction algorithm can be outlined with the following pseudo-code:
   function process_rhs_of(rule)
     result := []
     for_each member from rule.rhs do
-      if member is a token # in other words corresponds to a terminal symbol
+      if member corresponds to a terminal symbol
         node := TerminalNode.new(member.symbol, member.token)
       else # ... parse entry corresponding to a non-terminal symbol
         subnodes := process_rhs_of(element.production) # Recursive call
