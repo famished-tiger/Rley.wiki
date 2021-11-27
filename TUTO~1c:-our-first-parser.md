@@ -133,47 +133,47 @@ toml
                 +-- BOOLEAN: 'true'
 ```
 
-The parse trees that Rley generates by default (i.e. without customization) is called an **Abstract Syntax Tree** (AST).
+The parse trees that Rley generates by default (i.e. without customization) is called an **Concrete Syntax Tree** (CST).
 
-## About ASTs
-As its name implies, an AST is a tree-like data structure. It is a representation of the input string structured along the grammar rules used by the parser during its syntactic analysis.
+## About CSTs
+A CST is a tree-like data structure. It is a representation of the input string structured along the grammar rules used by the parser during its syntactic analysis.
 
-### The key AST ingredients
-The following class diagram displays the classes with their relationships that are used in implementing ASTs.
+### The key CST ingredients
+The following class diagram displays the classes with their relationships that are used in implementing CSTs.
 
 ![](https://github.com/famished-tiger/Rley/blob/master/www/ast_classes.svg)
 
 In plain English:
-* The `ParseTree` class acts as a facade object that merely points to the root node of the AST parse tree.
+* The `ParseTree` class acts as a facade object that merely points to the root node of the CST parse tree.
 * The `TerminalNode` class represents the leaf nodes of the tree. As its name implies, this kind of node is associated with terminal symbols
 * The `NonTerminalNode` class represents the parent nodes of the tree. This kind of node is associated with non-terminal symbols. The child nodes - **subnodes** -  correspond to the right-hand symbols of the rule used to parse the parent node.
 * Both `TerminalNode` and `NonTerminalNode` are both subclasses of the `ParseTreeNode` class.
 * All the displayed classes have an `accept` method that is used to implement the **Visitor** design pattern.
 
-### How does Rley build ASTs ?
+### How does Rley build CSTs ?
 
 After a **successful** parse, Rley walks over the raw parse results embodied in a `Parser::GFGParsing` object.\
 The "walking" proceeds **backwards** from the success end state and examines the predecessors of that state, and so on...  
 While walking from one entry to another, a walk event is emitted and delivered to one (or more) subscribers (Publisher-Subscriber pattern).  
-One such subscriber - selected by default by Rley - is a `ParseRep::ASTBaseBuilder` instance.  
-The mission of this object is to construct the Abstract Syntax Tree and the construction process is explained now.
+One such subscriber - selected by default by Rley - is a `ParseRep::CSTBuilder` instance.  
+The mission of this object is to construct the Concrete Syntax Tree and the construction process is explained now.
 
-### Outlining the AST construction process
+### Outlining the CST construction process
 As mentioned in the previous paragraph, Rley examines the raw parse results backwards, that is, from the end state.\
-This rearward walking direction has two implications for the `ASTBuilder` object:
+This rearward walking direction has two implications for the `CSTBuilder` object:
 1. The right-hand side of production rules are processed first, then the left-hand side;
 2. The members of a right-hand side are visited from right-to-left.
 
-The AST construction algorithm can be outlined with the following pseudo-code:
+The CST construction algorithm can be outlined with the following pseudo-code:
 ```bash
-  # Here starts the AST construction
+  # Here starts the CST construction
   # Assumption: variable `top_rule` refers to the top-rule of the grammar
   subnodes := process_rhs_of(top_rule)
-  ast := NonTerminalNode.new(top_rule.lhs, subnodes)
+  ptree := NonTerminalNode.new(top_rule.lhs, subnodes)
 
 
-  # Given a production rule, convert each member from right-hand side to an AST node...
-  # ... and return an array of AST nodes
+  # Given a production rule, convert each member from right-hand side to an CST node...
+  # ... and return an array of CST nodes
   function process_rhs_of(rule)
     result := []
     for_each member from rule.rhs do
