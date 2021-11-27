@@ -1,7 +1,7 @@
 # From recognizer to parser
 
 ## It's a recognizer!
-Don't tell anyone. Contrary to what you might think, the `Rley::Parser::GFGEarleyParser` class isn't a parser!\
+Don't tell anyone. Contrary to what you might think, the `Parser::GFGEarleyParser` class isn't a parser!\
 It implements the Earley parsing algorithm which is basically a **recognizer**. A recognizer, tells you  whether or not a given input is syntactically valid.\
 _(By the way, most introductions on Earley parsing on the [Internet](https://en.wikipedia.org/wiki/Earley_parser) or in compiler textbooks describe the recognizer part only)._\
 A **parser** goes a step beyond, not only it check whether the input complies to the grammar rules, it builds a **useful** data representation of the parse result (mostly a **parse tree**).
@@ -34,8 +34,8 @@ $ ruby recognizer_demo.rb
 $ true
 ```
 
-For the curious, the `result` variable in the above script is assigned a `Rley::Parser::GFGParsing` instance.\
-That, in turn, contains a `Rley::Parser::GFGChart` object; such a chart object can become very complex for long input and its manipulation requires a deep understanding of the Earley algorithm.
+For the curious, the `result` variable in the above script is assigned a `Parser::GFGParsing` instance.\
+That, in turn, contains a `Parser::GFGChart` object; such a chart object can become very complex for long input and its manipulation requires a deep understanding of the Earley algorithm.
 
 What we need to get a _real_ parser is a component that translates the chart object into a parse tree.\
 This is a responsibility of the class `Rley::Engine`: it acts as a facade interface that simplifies the use of the lower-level Rley classes.\
@@ -152,11 +152,14 @@ In plain English:
 
 ### How does Rley build ASTs ?
 
-**After a successful parse**, Rley walks over the raw parse results embodied in a `Rley::Parser::GFGParsing` object.\
+After a **successful** parse, Rley walks over the raw parse results embodied in a `Parser::GFGParsing` object.\
 The "walking" proceeds **backwards** from the success end state and examines the predecessors of that state, and so on...  
 While walking from one entry to another, a walk event is emitted and delivered to one (or more) subscribers (Publisher-Subscriber pattern).  
-One such subscriber - selected by default by Rley - is a `Rley::ParseRep::ASTBaseBuilder` instance.  
+One such subscriber - selected by default by Rley - is a `ParseRep::ASTBaseBuilder` instance.  
 The mission of this object is to construct the Abstract Syntax Tree and the construction process is detailed now.
 
 ### Outlining the AST construction process
-
+The AST construction algoritm can be outlined as follows:
+```
+# Let's assume that the ASTBaseBuilder visits the right-hand side elements of a grammar rule
+```
