@@ -172,7 +172,7 @@ The CST construction algorithm can be outlined with the following pseudo-code:
   ptree := NonTerminalNode.new(top_rule.lhs, subnodes)
 
 
-  # Given a production rule, convert each member from right-hand side to an CST node...
+  # Given a production rule, convert each member from right-hand side to a CST node...
   # ... and return an array of CST nodes
   function process_rhs_of(rule)
     result := []
