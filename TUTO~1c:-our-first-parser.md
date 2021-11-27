@@ -156,10 +156,36 @@ After a **successful** parse, Rley walks over the raw parse results embodied in 
 The "walking" proceeds **backwards** from the success end state and examines the predecessors of that state, and so on...  
 While walking from one entry to another, a walk event is emitted and delivered to one (or more) subscribers (Publisher-Subscriber pattern).  
 One such subscriber - selected by default by Rley - is a `ParseRep::ASTBaseBuilder` instance.  
-The mission of this object is to construct the Abstract Syntax Tree and the construction process is detailed now.
+The mission of this object is to construct the Abstract Syntax Tree and the construction process is explained now.
 
 ### Outlining the AST construction process
-The AST construction algoritm can be outlined as follows:
-```
-# Let's assume that the ASTBaseBuilder visits the right-hand side elements of a grammar rule
+As mentioned in the previous paragraph, Rley examines the raw parse results backwards, that is, from the end state.\
+This rearward walking direction has two implications for the `ASTBuilder` object:
+1. The right-hand side of production rules are processed first, then the left-hand side;
+2. The members of a right-hand side are visited from right-to-left.
+
+The AST construction algorithm can be outlined with the following pseudo-code:
+```bash
+  # Here starts the AST construction
+  # Assumption: variable `top_rule` refers to the top-rule of the grammar
+  subnodes := process_rhs_of(top_rule)
+  ast := NonTerminalNode.new(top_rule.lhs, subnodes)
+
+
+  # Given a production rule, convert each member from right-hand side to an AST node...
+  # ... and return an array of AST nodes
+  function process_rhs_of(rule)
+    result := []
+    for_each member from rule.rhs do
+      if member is a token # in other words corresponds to a terminal symbol
+        node := TerminalNode.new(member.symbol, member.token)
+      else # ... parse entry corresponding to a non-terminal symbol
+        subnodes := process_rhs_of(element.production) # Recursive call
+        node := NonTerminalNode.new(element.production.lhs, subnodes)
+      end
+      result := prepend node to result # 'prepend' because we walk right-to-left
+    end for
+
+    return result
+  end function
 ```
