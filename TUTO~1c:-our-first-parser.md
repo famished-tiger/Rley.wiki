@@ -169,7 +169,8 @@ The CST construction algorithm can be outlined with the following pseudo-code:
   # Here starts the CST construction
   # Assumption: variable `top_rule` refers to the top-rule of the grammar
   subnodes := process_rhs_of(top_rule)
-  ptree := NonTerminalNode.new(top_rule.lhs, subnodes)
+  root := NonTerminalNode.new(top_rule.lhs, subnodes)
+
 
 
   # Given a production rule, convert each member from right-hand side to a CST node...
@@ -231,5 +232,18 @@ In other words, after the loop, the `result` array contains the three following 
 
 ![](https://github.com/famished-tiger/Rley/blob/master/www/iter_1c_result.svg)
 
+Finally, the last step: a NonTerminalNode is created for the `keyval` symbol and the elements of the result array are treated as its subnodes.\
+The resulting CST is depicted below:
 
+![](https://github.com/famished-tiger/Rley/blob/master/www/iter_1c_cst.svg)
+
+### Pros and cons of using CST
+On the positive side:
+* Rley constructs automatically Concrete Syntax Trees
+* Limited number of classes: CSTs consist essentialy of `TerminalNode` and `NonTerminalNode` instances.
+* Out-of-the box parse tree visualization
+
+On the negative side:
+* No customization of generated CSTs
+* CSTs follow very closely the grammar structure. This leads to deeply nested tree structure that is also brittle against grammar changes.
 
