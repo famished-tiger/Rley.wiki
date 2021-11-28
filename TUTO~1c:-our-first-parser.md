@@ -189,7 +189,7 @@ The CST construction algorithm can be outlined with the following pseudo-code:
     return result
   end function
 ```
-### CSTconstruction: an example
+### CST construction: an example
 For the sake of conciseness, we'll trim down our TOML grammar to a tiny subset:
 ```ruby
 builder = Rley::grammar_builder do
