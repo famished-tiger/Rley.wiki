@@ -247,3 +247,7 @@ On the negative side:
 * No customization of generated CSTs
 * CSTs follow very closely the grammar structure. This leads to deeply nested tree structure that is also brittle against grammar changes.
 
+## What's next, doctor?
+This concludes the first iteration. We learned how create a grammar (of a small subset of TOML), a tokenizer (written by hand), then a parser.  
+In this installment, we learned about Concreted Syntax Trees. Rley is capable to generate them automatically from the parse results.  
+In the next iteration, we will expand our parser to cover more features of TOML and we will learn how one can build ASTs (Abstract Syntax Tree) that are more suited for subsequent parse result processing.
