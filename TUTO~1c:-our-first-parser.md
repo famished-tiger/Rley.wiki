@@ -141,7 +141,7 @@ A CST is a tree-like data structure. It is a representation of the input string 
 ### The key CST ingredients
 The following class diagram displays the classes with their relationships that are used in implementing CSTs.
 
-![](https://github.com/famished-tiger/Rley/blob/master/www/ast_classes.svg)
+![](https://github.com/famished-tiger/Rley/blob/master/www/cst_classes.svg)
 
 In plain English:
 * The `ParseTree` class acts as a facade object that merely points to the root node of the CST parse tree.
@@ -218,12 +218,18 @@ Let's dive into that nested call:
 * An iteration loop over the right-hand side members begins. There is only one member: `BASIC-STRING`, a terminal symbol.  
 * Therefore the function `process_rhs_of` returns a single element array, a `TerminalNode` that refers to the BASIC-STRING symbol and has the string value "TOML Example".
 
-We're back inside the first call to `process_rhs_of()`. The next step is to construct a NonTerminalNode for the `val` symbol with the BASIC-STRING terminal as its sole sub-node.
+We're back inside the first call to `process_rhs_of()`.\ 
+The next step of the algorithm is to construct a NonTerminalNode for the `val` symbol with the BASIC-STRING terminal as its sole sub-node.
+SO, the following CST-subtree input in the `result` array:
 
+![](https://github.com/famished-tiger/Rley/blob/master/www/iter_1c_val_subtree.svg)
 
+The iteration loop over the right-side members proceeds further: it reaches the symbol `EQUAL`, which is a terminal.  
+Hence a `TerminalNode` is created.
+The last (= leftmost) member is the `key` symbol, a non-terminal. Looking back to the tiny grammar, one sees that we have a similar situation than the processing of the `val` symbol.\
+In other words, after the loop, the `result` array contains the three following elements:
 
-
-
+![](https://github.com/famished-tiger/Rley/blob/master/www/iter_1c_result.svg)
 
 
 
