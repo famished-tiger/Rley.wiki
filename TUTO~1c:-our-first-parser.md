@@ -133,7 +133,7 @@ toml
                 +-- BOOLEAN: 'true'
 ```
 
-The parse trees that Rley generates by default (i.e. without customization) is called an **Concrete Syntax Tree** (CST).
+The parse trees that Rley generates by default (i.e. without customization) is called a **Concrete Syntax Tree** (CST).
 
 ## About CSTs
 A CST is a tree-like data structure. It is a representation of the input string structured along the grammar rules used by the parser during its syntactic analysis.
@@ -189,3 +189,41 @@ The CST construction algorithm can be outlined with the following pseudo-code:
     return result
   end function
 ```
+### CSTconstruction: an example
+For the sake of conciseness, we'll trim down our TOML grammar to a tiny subset:
+```ruby
+builder = Rley::grammar_builder do
+  add_terminals('UNQUOTED-KEY', 'EQUAL', 'BASIC-STRING')
+
+  rule 'keyval' => 'key EQUAL val'
+  rule 'key' => 'UNQUOTED-KEY'
+  rule 'val' => 'BASIC-STRING'
+end
+...
+```
+
+Let's assume that the parsed input string is:
+```toml
+  title = "TOML Example"
+```
+
+The top-level rule in use by the algorithm is:
+```ruby
+  rule 'keyval' => 'key EQUAL val'
+```
+Inside the first call to `process_rhs_of()`, one iterates over the members of the rhs of the rule (that is, `key EQUAL val`).  
+The rightmost member corresponds to the non-terminal symbol `val`.  
+Looking at the pseudo-code, one sees that a call to `process_rhs_of(rule val => 'BASIC-STRING')` is initiated.  
+Let's dive into that nested call:
+* An iteration loop over the right-hand side members begins. There is only one member: `BASIC-STRING`, a terminal symbol.  
+* Therefore the function `process_rhs_of` returns a single element array, a `TerminalNode` that refers to the BASIC-STRING symbol and has the string value "TOML Example".
+
+We're back inside the first call to `process_rhs_of()`. The next step is to construct a NonTerminalNode for the `val` symbol with the BASIC-STRING terminal as its sole sub-node.
+
+
+
+
+
+
+
+
