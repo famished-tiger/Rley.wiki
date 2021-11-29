@@ -123,7 +123,7 @@ toml
     |           |   +-- UNQUOTED-KEY: 'title'
     |           +-- EQUAL: '='
     |           +-- val
-    |               +-- BASIC-STRING: '"TOML Example"'
+    |               +-- STRING: '"TOML Example"'
     +-- expression
         +-- keyval
             +-- key
@@ -194,11 +194,11 @@ The CST construction algorithm can be outlined with the following pseudo-code:
 For the sake of conciseness, we'll trim down our TOML grammar to a tiny subset:
 ```ruby
 builder = Rley::grammar_builder do
-  add_terminals('UNQUOTED-KEY', 'EQUAL', 'BASIC-STRING')
+  add_terminals('UNQUOTED-KEY', 'EQUAL', 'STRING')
 
   rule 'keyval' => 'key EQUAL val'
   rule 'key' => 'UNQUOTED-KEY'
-  rule 'val' => 'BASIC-STRING'
+  rule 'val' => 'STRING'
 end
 ...
 ```
@@ -214,13 +214,13 @@ The top-level rule in use by the algorithm is:
 ```
 Inside the first call to `process_rhs_of()`, one iterates over the members of the rhs of the rule (that is, `key EQUAL val`).  
 The rightmost member corresponds to the non-terminal symbol `val`.  
-Looking at the pseudo-code, one sees that a call to `process_rhs_of(rule val => 'BASIC-STRING')` is initiated.  
+Looking at the pseudo-code, one sees that a call to `process_rhs_of(rule val => 'STRING')` is initiated.  
 Let's dive into that nested call:
-* An iteration loop over the right-hand side members begins. There is only one member: `BASIC-STRING`, a terminal symbol.  
-* Therefore the function `process_rhs_of` returns a single element array, a `TerminalNode` that refers to the BASIC-STRING symbol and has the string value "TOML Example".
+* An iteration loop over the right-hand side members begins. There is only one member: `STRING`, a terminal symbol.  
+* Therefore the function `process_rhs_of` returns a single element array, a `TerminalNode` that refers to the `STRING` symbol and has the string value "TOML Example".
 
 We're back inside the first call to `process_rhs_of()`.\ 
-The next step of the algorithm is to construct a NonTerminalNode for the `val` symbol with the BASIC-STRING terminal as its sole sub-node.
+The next step of the algorithm is to construct a NonTerminalNode for the `val` symbol with the STRING terminal as its sole sub-node.
 SO, the following CST-subtree input in the `result` array:
 
 ![](https://github.com/famished-tiger/Rley/blob/master/www/iter_1c_val_subtree.svg)
@@ -246,6 +246,9 @@ On the positive side:
 On the negative side:
 * No customization of generated CSTs
 * CSTs follow very closely the grammar structure. This leads to deeply nested tree structure that is also brittle against grammar changes.
+
+So, what are the CST good for?
+I use them in early phases of a parser implementation for testing purposes.
 
 ## What's next, doctor?
 This concludes the first iteration. We learned how create a grammar (of a small subset of TOML), a tokenizer (written by hand), then a parser.  
