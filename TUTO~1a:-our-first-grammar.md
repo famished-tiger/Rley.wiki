@@ -52,7 +52,7 @@ require 'rley'
 
 builder = Rley::grammar_builder do
   # Define first the terminal symbols...
-  add_terminals('UNQUOTED-KEY', 'EQUAL', 'BASIC-STRING')
+  add_terminals('UNQUOTED-KEY', 'EQUAL', 'STRING')
   add_terminals('BOOLEAN')
 
   # ... then with syntax rules
@@ -82,7 +82,7 @@ Here, the terminology from the formal language theory is in use and a symbol rep
 The `add_terminals` method can take a variable number of arguments.\
 So, the following line code:
 ```ruby
-  add_terminals('UNQUOTED-KEY', 'EQUAL', 'BASIC-STRING')
+  add_terminals('UNQUOTED-KEY', 'EQUAL', 'STRING')
 ```
 could be equally be rewritten like this:
 ```ruby
