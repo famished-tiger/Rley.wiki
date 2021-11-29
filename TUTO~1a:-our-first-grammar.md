@@ -62,7 +62,7 @@ builder = Rley::grammar_builder do
   rule 'expression' => 'keyval'
   rule 'keyval' => 'key EQUAL val'
   rule 'key' => 'UNQUOTED-KEY'
-  rule 'val' => 'BASIC-STRING'
+  rule 'val' => 'STRING'
   rule 'val' => 'BOOLEAN'
 end
 
@@ -88,7 +88,7 @@ could be equally be rewritten like this:
 ```ruby
   add_terminals('UNQUOTED-KEY')
   add_terminals('EQUAL')
-  add_terminals(BASIC-STRING')
+  add_terminals('STRING')
 ```
 Good to know:
 * The arguments of `add_terminals` method are String objects, each one being a name of a terminal grammar symbol.
@@ -129,7 +129,7 @@ _The syntax of a key/value pair in TOML consists of a key followed by an equal s
 #### What, no or-bar (|) !!!?
 Looking back to the two last syntax rules from our grammar:
 ```ruby
-  rule 'val' => 'BASIC-STRING'
+  rule 'val' => 'STRING'
   rule 'val' => 'BOOLEAN'
 ```
 one detects that they have the same head ('val').\
