@@ -59,7 +59,7 @@ Besides the standard documentation, here are some intros on StringScanner:\
 
 ## Requirements for the tokenizer
 In the previous installment, we defined the grammar for a very limited subset of TOML.\
-In that grammar the following terminal symbols were declared: 'UNQUOTED-KEY', 'EQUAL', 'BASIC-STRING', and 'BOOLEAN'.\
+In that grammar the following terminal symbols were declared: 'UNQUOTED-KEY', 'EQUAL', 'STRING', and 'BOOLEAN'.\
 So these must be recognized by the tokenizer. First requirement.  
 As a second requiremet, comments and non-significant whitespaces should obviously be left out.\
 Last but not least, the parser in Rley gem expects from a tokenizer a sequence of `Token` or `Literal` objects.
@@ -86,7 +86,7 @@ As `StringScanner` uses regular expressions it may be convenient to recast the r
 | whitespace   | /[ \t\f]+/         | skip                   |
 | comment      | /#[^\r\n]*/        | skip                   |
 | EQUAL        | /#[=]/             | make a Token object    |
-| BASIC-STRING | /"[^"]*"/          | make a Literal object  |
+| STRING       | /"[^"]*"/          | make a Literal object  |
 | BOOLEAN      | /true\|false/      | make a Literal object  |
 | UNQUOTED-KEY | /[A-Za-z0-9\-_]+/  | make a Literal object  |
 
