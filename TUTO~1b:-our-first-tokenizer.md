@@ -8,7 +8,7 @@ Yep.\
 This might come as a surprise for those that used PEG (Parsing Expression Grammar) library like Treetop, Parslet, Citrus, ...\
 But Rley is not the only kid in town that makes a strict delineation between tokenizing and parsing.  
 For instance, the most downloaded TOML library in Ruby is the `tomlrb` gem. Internally, it uses the Racc parsing library, and this parser generator assumes that the lexical analysis is performed elsewhere.\
-_(By the way, the tokenizer -scanner- written in `tomlrb` gem is very clean and demonstrates that there's nothing magic in writing your own tokenizer)_.\
+_(By the way, the tokenizer -scanner- written in `tomlrb` gem is very clean and demonstrates that there's nothing magic in writing your own tokenizer)_.
 
 
 While the lack of lexical analysis capability with RGN could be seen as a shortcoming, keeping tokenizing and parsing as separate components has a number of advantages:
@@ -17,8 +17,8 @@ While the lack of lexical analysis capability with RGN could be seen as a shortc
 * Scaleability.
 
 #### Modularity
-Consider the following scenario: TOML accepts additional string delimiters (say, like the %q or %Q string literals in Ruby). By keeping the tokenizer separate, one has just to change that part and leave the grammar and parser unchanged.\
-In the same vein, suppose that TOML now accepts C-style block comments /* Some comment... */, as the tokenizer is typically desgined to leave out comments and non-significant spaces, that new comment style won't affect the grammar nor the parser.
+Consider the following scenario: Supose TOML accepts additional string delimiters (say, like the %q or %Q string literals in Ruby). By keeping the tokenizer separate, one has just to change that part and leave the grammar and parser unchanged.\
+In the same vein, imagine that TOML now accepts C-style block comments /* Some comment... */, as the tokenizer is typically desgined to leave out comments and non-significant spaces, that new comment style won't affect the grammar nor the parser.
 
 #### No "whitespace noise" issue
 Remember the grammar rule from the official TOML documentation that specified the syntax of key-value pairs?\
@@ -42,7 +42,8 @@ Indeed, think of a programming language and ask yourself where whitespaces could
 Well, the reply is: almost everywhere. The situation is even worse if that language supports block comments, since they could occur in many places too...
 
 #### Scaleability
-With its capability to digest any context-free language, Rley was designed with potential use in NLP (Natural Language Processing) in mind. Given the sheer complexity of lexical analysis in that domain, it would be hopeless to combine the syntax rules with the ones from (morpho)lexical analysis.
+With its capability to digest any context-free language, Rley was designed with potential use in NLP (Natural Language Processing) in mind.  
+Given the sheer complexity of lexical analysis in that domain, it would be hopeless to combine the syntax rules with the ones from (morpho)lexical analysis.
 
 Enough self-justification, let's join the road to tokenizer implementation.
 
@@ -61,7 +62,7 @@ Besides the standard documentation, here are some intros on StringScanner:\
 In the previous installment, we defined the grammar for a very limited subset of TOML.\
 In that grammar the following terminal symbols were declared: 'UNQUOTED-KEY', 'EQUAL', 'STRING', and 'BOOLEAN'.\
 So these must be recognized by the tokenizer. First requirement.  
-As a second requiremet, comments and non-significant whitespaces should obviously be left out.\
+As a second requirement, comments and non-significant whitespaces should obviously be left out.\
 Last but not least, the parser in Rley gem expects from a tokenizer a sequence of `Token` or `Literal` objects.
 * The `Lexical::Literal` class is a specialization of the `Lexical::Token` class. It embeds the additional attribute `value`.
   `Literal` objects must be use when a token carries a data value (e.g. a string literal) or has a variable form ("spelling").
@@ -122,7 +123,7 @@ Let's dive into the initial part of the method's body:
       end
 ```
 A couple of comments here:
-* the `token` records the next token found in the the input that will be returned to the parser.
+* the `token` variable records the next token found in the the input that will be returned to the parser.
 * the `until` loop is necessary in order to process combination of newlines, whitespaces and comments.
 * if one detects a newline, we skip it, increment the line number and restart a loop iteration.
 
