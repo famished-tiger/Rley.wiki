@@ -4,7 +4,7 @@ In the previous itartion, we learned:
 * How to write a tokenizer,
 * Then we concluded with a parser that generated (CST) Concrete Syntax Trees.
 
-As this was a rather heavy menu, decision was taken to cover a tiny subset of TOML.
+As this was a rather heavy menu, decision was taken to cover a tiny subset of TOML.  
 In this iteration, we raise our ambitions and aim cover more TOML data types.
 
 In other words, we retain for the moment a couple of TOML features and leave the rest - ahem ... that's most of the language - out:  
@@ -31,3 +31,7 @@ __Legend__:
 ✔️ : Covered in this iteration 2\
 :x: For future iterations
 
+### Source code
+The source code for this iteration can be found [here](https://github.com/famished-tiger/Rley/tree/master/tutorial/TOML/iter_2).
+
+## Upgrading the grammar..
