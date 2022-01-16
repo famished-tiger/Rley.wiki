@@ -4,7 +4,7 @@
 Don't tell anyone. Contrary to what you might think, the `Parser::GFGEarleyParser` class isn't a parser!\
 It implements the Earley parsing algorithm which is basically a **recognizer**. A recognizer, tells you  whether or not a given input is syntactically valid.\
 _(By the way, most introductions on Earley parsing on the [Internet](https://en.wikipedia.org/wiki/Earley_parser) or in compiler textbooks describe the recognizer part only)._\
-A **parser** goes a step beyond, not only it check whether the input complies to the grammar rules, it builds a **useful** data representation of the parse result (mostly a **parse tree**).
+A **parser** goes a step beyond, not only it checks whether the input complies to the grammar rules, it builds a **useful** data representation of the parse result (mostly a **parse tree**).
 
 
 ### Running the recognizer
