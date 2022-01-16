@@ -5,14 +5,14 @@ The chosen language to parse is [TOML](https://toml.io/en/) a readable format fo
 ## Why TOML?
 TOML was chosen mainly for two reasons:
 * It is a language of moderate complexity that fits the format of this tutorial
-* A TOML reader can be more easily be tested than a parser for a programming language (e.g. no need for a runtime system for an interpreter or compiler).
+* A TOML reader can be more easily be tested than a parser for a programming language (e.g., no need for a runtime system for an interpreter or compiler).
 
 ## How is the tutorial organized?
 Iteratively. We start with a limited subset of TOML, then with each iteration one expands the grammar, tokenizer and parser to cover more and more the language's intricacies.
-Each iteration follows the same flow:
+Each iteration -installment- follows the same flow:
 * First, the language grammar is updated,
 * Second, the tokenizer is expanded to cover additional tokens or their lexical variations
-* Third, the parser and more specifically the AST (Abstract Syntax Tree) construction is updated to cover changes in the grammar.
+* Third, the parser and more specifically the AST (Abstract Syntax Tree) builder is updated to cover grammar changes.
 
 ## Our challenge
 In the home page of the [TOML official site](https://toml.io/en/), a sample TOML document is displayed.  
