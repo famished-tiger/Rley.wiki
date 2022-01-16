@@ -57,7 +57,7 @@ First, the constructor:
   end
 ```
 
-It merely initialize an `Engine` object, then tell it which grammar to use...
+It merely initializes an `Engine` object, then it tells which grammar to use...
 
 The second method, does the much demanded parsing:
 ```ruby
