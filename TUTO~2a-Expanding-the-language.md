@@ -7,7 +7,7 @@ In the previous itartion, we learned:
 As this was a rather heavy menu, decision was taken to cover a tiny subset of TOML.  
 In this iteration, we raise our ambitions and aim cover more TOML data types.
 
-In other words, we retain for the moment a couple of TOML features and leave the rest - ahem ... that's most of the language - out:  
+In summary here are the TOML features that will be covered in this iteration:  
 :white_check_mark: Comments \
 :white_check_mark: Key-value pairs (single)\
 :white_check_mark: Boolean type\
@@ -34,6 +34,12 @@ __Legend__:
 
 ### Source code
 The source code for this iteration can be found [here](https://github.com/famished-tiger/Rley/tree/master/tutorial/TOML/iter_2).
+
+### Plan for iteration 2
+As for iteration 1, We'll touch:
+* The grammar in the first place (this installment),
+* The tokenizer; and then,
+* The parser.
 
 ## Upgrading the grammar..
 The file `toml_grammar.rb` was upgraded to match our new objectives:
