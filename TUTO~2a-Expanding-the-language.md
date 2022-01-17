@@ -20,8 +20,7 @@ Here are the TOML features that will be covered here:
 :x: Dotted Keys\
 ✔️ : Table sections (simple key)\
 :x: Table sections (dotted key)\
-✔️ : Integer type (decimal, hexadecimal, octal and binary formats) \
-✔️ : Float type \
+✔️ : Integer type\
 ✔️ : Float type \
 ✔️ : Simple Arrays\
 ✔️ : Arrays: nested; multiline; of Different Types \
@@ -44,6 +43,28 @@ As for iteration 1, We'll touch:
 * The parser.
 
 ## Upgrading the grammar..
+
+### Supporting more data types
+The [TOML Spec](https://toml.io/en/v1.0.0) gives details on the integer, float data types we aim to implement.  
+In fact, TOML has surprisingly rich set of datatypes and formats for such a small language. For instance, it supports four distinct string formats.
+
+A side-by-side comparison between the terminals supported in iteration 1 and 2 shows a steep increase in complexity:
+| Terminal Type              | Iteration 1           | Iteration 2                                         |
+| ---------------------------|:---------------------:| ---------------------------------------------------:|
+| Special signs              | =                     | , = [ ]                                             |
+| Single line basic string   | "Hello world"         | "Hello world"                                       |
+| Single line literal string |         :x:           | 'Hello workd'                                       |
+| Multi-line basic string    |         :x:           | """Python-style triple quotation marks"""           | 
+| Multi-line literal string  |         :x:           | '''triple simple quotation marks'''                 |
+| Boolean datatype           | ✔️                    | ✔️                                                  |
+| Integer datatype           |         :x:           | ✔️  (decimal, hexadecimal, octal and binary formats)|
+| Float datatype             |         :x:           | ✔️                                                  |
+| Float infinity             |         :x:           |  ✔️ (inf, +inf, -inf)                               |
+| Float Not a Number (NaN)   |         :x:           |  ✔️ (nan, +nan, -nan)                               |
+| Unquoted key               | ✔️                    | ✔️                                                  |         
+
+
+
 Reminder: In the first [iteration](https://github.com/famished-tiger/Rley/wiki/TUTO~1a:-our-first-grammar), we learned that a Rley grammar could be constructed with a DSL called RGN.  
 In RGN, one begins first by declaring terminal symbols with the `add_terminals` method.\
 So the first lines of our revised grammar look like this:
@@ -56,17 +77,6 @@ builder = Rley::grammar_builder do
   add_terminals('UNQUOTED-KEY')
 
 ```
-
-Let's compare the terminals between iteration 1 and 2:
-| Terminal Type              | Iteration 1           | Iteration 2                               |
-| ---------------------------|:---------------------:| -----------------------------------------:|
-| Special signs              | =                     | , = [ ]                                   |
-| Single line basic string   | "Hello world"         | "Hello world"                             |
-| Single line literal string |         N.A.          | 'Hello workd"                             |
-| Multi-line basic string    |         N.A.          | """Python-style triple quotation marks""" | 
-| Multi-line literal string  |         N.A.          | '''triple simple quotation marks'''       |
-| Boolean datatype           | BOOLEAN               | BOOLEAN                                   |
-| Integer datatype           |         N.A.          | INTEGER 
 
 
 The file `toml_grammar.rb` was upgraded to match our new objectives:
