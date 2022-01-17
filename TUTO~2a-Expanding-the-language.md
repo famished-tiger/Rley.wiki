@@ -64,7 +64,7 @@ A side-by-side comparison between the terminals supported in iteration 1 and 2 s
 | Unquoted key               | ✔️                    | ✔️                                                 |         
 
 The question that pops to the mind: shall this richness of input tokens have a huge impact on the grammar?
-As we shall discover later, the grammar is mildly impacted, most of the above changes are concentrated at the tokenizer level.
+As we shall discover later, the grammar will be mildly impacted.
 
 Let's go for the new grammar (file `toml_grammar.rb`).  
 In the previous [iteration](https://github.com/famished-tiger/Rley/wiki/TUTO~1a:-our-first-grammar), we learned that a Rley grammar by declaring first  terminal symbols with the `add_terminals` method.\
@@ -79,13 +79,49 @@ builder = Rley::grammar_builder do
 
 ```
 
-Next to the terminals needed for array syntax (i.e. `COMMA`, `LBRACKET`, `RBRACKET`), only two additional terminals are introduced: `INTEGER` and `FLOAT`!.
-How come that so little additional terminal symbols are required?
-The answer lies in the following principle:
+Next to the terminals needed for array syntax (i.e. `COMMA`, `LBRACKET`, `RBRACKET`), only two additional terminals are introduced: `INTEGER` and `FLOAT`!.  
+How come that so little additional terminal symbols are required?  
+The answer lies in the following guideline:\
+**Guideline: Deal with the different formats of a given data type in the tokenizer only**  
+In other words, it should be the responsibility of the tokenizer to handle the different ways a given data value is represented in the source code and to convert them into one single standard representation to the parser.
 
+What are other required changes in the grammar?
+In iteration 1, one had the following grammar rules:
+```ruby
+  rule('val' => 'STRING')
+  rule('val' => 'BOOLEAN')
+```
 
+For this iteration, we can predict similar rules for `INTEGER` and `FLOAT` terminal symbols.
+That's indeed the case, here are all the rules for the `val` non-terminal symbols:
+```ruby
+  rule('val' => 'STRING')
+  rule('val' => 'BOOLEAN')
+  rule('val' => 'array')
+  rule('val' => 'FLOAT')
+  rule('val' => 'INTEGER')
+```
+We see that arrays in TOML are also value objects.
+Here are for syntaxt rules for arrays:
+```ruby
+  rule('array' => 'LBRACKET array-values RBRACKET')
+  rule('array' => 'LBRACKET array-values COMMA RBRACKET')
+  rule('array-values' => 'array-values COMMA val')
+  rule('array-values' => 'val')
+```
+This can be translated in plain English, like this:
+Arrays are delimited by square brackets and contain one or more values separated by a comma.\
+TOML tolerates a terminating comma, that is, a comma after the last element in the array.
+This is embodied in the second rule above.\
+The two last rules follows a common pattern for a sequence of one or more items separated by some separator.\
 
-The file `toml_grammar.rb` was upgraded to match our new objectives:
+**Rule pattern: list of one or more items separated by a given separator**\
+```ruby
+  rule('list-items' => 'list-items SEPARATOR item')
+  rule('list-items' => 'item')
+```
+
+Now, the complete upgraded grammar:
 ```ruby
 builder = Rley::grammar_builder do
   # Define first the terminal symbols...
