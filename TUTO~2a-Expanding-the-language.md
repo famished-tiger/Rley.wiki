@@ -4,7 +4,7 @@ In the previous itartion, we learned:
 * How to write a tokenizer,
 * Then we concluded with a parser that generated (CST) Concrete Syntax Trees.
 
-As this was a rather heavy menu, decision was taken to cover a tiny subset of TOML.  
+As this was a rather heavy menu, the decision was taken to cover only a tiny subset of TOML.  
 In this iteration, we raise our ambitions and aim cover more TOML data types.
 
 In summary here are the TOML features that will be covered in this iteration:  
@@ -74,5 +74,5 @@ builder = Rley::grammar_builder do
 end
 
 # Let's build a TOML grammar object
-TOMLGrammar = builder.grammar
+TOMLGrammar = builder.grammar.freeze
 ```
