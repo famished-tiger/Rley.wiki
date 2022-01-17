@@ -56,14 +56,15 @@ builder = Rley::grammar_builder do
   add_terminals('BOOLEAN')
 
   # ... then with syntax rules
-  rule 'toml' => 'expr-list'
-  rule 'expr-list' => 'expr-list expression'
-  rule 'expr-list' => ''
-  rule 'expression' => 'keyval'
-  rule 'keyval' => 'key EQUAL val'
-  rule 'key' => 'UNQUOTED-KEY'
-  rule 'val' => 'STRING'
-  rule 'val' => 'BOOLEAN'
+  # First found rule is considered to be the top-level rule
+  rule('toml' => 'expr-list')
+  rule('expr-list' => 'expr-list expression')
+  rule('expr-list' => '')
+  rule('expression' => 'keyval')
+  rule('keyval' => 'key EQUAL val')
+  rule('key' => 'UNQUOTED-KEY')
+  rule('val' => 'STRING')
+  rule('val' => 'BOOLEAN')
 end
 
 # Let's build a TOML grammar object
@@ -77,7 +78,7 @@ _Side note: we gave the DSL a pompuous name: the_ **Rley Grammar Notation**, **R
 
 ### Declaring terminal symbols
 **Confusion Alert**: Do not confuse the phrase "(non)terminal symbol" with a Ruby symbol!\
-Here, the terminology from the formal language theory is in use and a symbol represents a basic unit in grammar rules.
+Here, the terminology comes from the formal language theory and a symbol is a basic unit appearing in grammar rules.
 
 The `add_terminals` method can take a variable number of arguments.\
 So, the following line code:
@@ -115,12 +116,12 @@ _Note: The official documentation uses the ABNF format defined in [RFC 5234](htt
 How would that same rule be recast in **RGN** (Rley Grammar Notation)?
 ```ruby
   # Key-Value pairs defined in RGN
-  rule 'keyval' => 'key keyval-sep val'
+  rule('keyval' => 'key keyval-sep val')
 ```
 
 In fact, that rule is present in our grammar (with one symbol name difference):
 ```ruby
-  rule 'keyval' => 'key EQUAL val'
+  rule('keyval' => 'key EQUAL val')
 ```
 That rule can be translated informally in English as follows:\
 _The syntax of a key/value pair in TOML consists of a key followed by an equal sign followed by a value._
@@ -129,8 +130,8 @@ _The syntax of a key/value pair in TOML consists of a key followed by an equal s
 #### What, no or-bar (|) !!!?
 Looking back to the two last syntax rules from our grammar:
 ```ruby
-  rule 'val' => 'STRING'
-  rule 'val' => 'BOOLEAN'
+  rule('val' => 'STRING')
+  rule('val' => 'BOOLEAN')
 ```
 one detects that they have the same head ('val').\
 This is the way in **RGN** to specify alternative rules. Here, for instance, the two rules can be read as _"a value can be a basic string or a boolean"_.\
@@ -141,8 +142,8 @@ But as we will learn later, there are very good reasons to stick to a simple, un
 #### Recursive grammar rules
 The alert reader had surely spotted another occurrence of two OR-ed rules:
 ```ruby
-  rule 'expr-list' => 'expr-list expression'
-  rule 'expr-list' => ''
+  rule('expr-list' => 'expr-list expression')
+  rule('expr-list' => '')
 ```
 
 That's correct. What makes these rules interesting are the following facts:
@@ -160,7 +161,7 @@ builder = Rley::grammar_builder do
   add_terminals('BOOLEAN', ...)
   ...
 
-  rule 'toml' => 'expr-list'
+  rule('toml' => 'expr-list')
   ...
 end
 ```
