@@ -66,7 +66,8 @@ A side-by-side comparison between the terminals supported in iteration 1 and 2 s
 The question that pops to the mind: shall this richness of input tokens have a huge impact on the grammar?
 As we shall discover later, the grammar is mildly impacted, most of the above changes are concentrated at the tokenizer level.
 
-Let's go for the new grammar. In the previous [iteration](https://github.com/famished-tiger/Rley/wiki/TUTO~1a:-our-first-grammar), we learned that a Rley grammar by declaring first  terminal symbols with the `add_terminals` method.\
+Let's go for the new grammar (file `toml_grammar.rb`).  
+In the previous [iteration](https://github.com/famished-tiger/Rley/wiki/TUTO~1a:-our-first-grammar), we learned that a Rley grammar by declaring first  terminal symbols with the `add_terminals` method.\
 So the first lines of our revised grammar look like this:
 
 ```ruby
@@ -77,6 +78,11 @@ builder = Rley::grammar_builder do
   add_terminals('UNQUOTED-KEY')
 
 ```
+
+Next to the terminals needed for array syntax (i.e. `COMMA`, `LBRACKET`, `RBRACKET`), only two additional terminals are introduced: `INTEGER` and `FLOAT`!.
+How come that so little additional terminal symbols are required?
+The answer lies in the following principle:
+
 
 
 The file `toml_grammar.rb` was upgraded to match our new objectives:
