@@ -45,11 +45,11 @@ As for iteration 1, We'll touch:
 ## Upgrading the grammar..
 
 ### Supporting more data types
-The [TOML Spec](https://toml.io/en/v1.0.0) gives details on the integer, float data types we aim to implement.  
+The [TOML Spec](https://toml.io/en/v1.0.0) gives details on the integer and float data types we aim to implement.  
 In fact, TOML has surprisingly rich set of datatypes and formats for such a small language. For instance, it supports four distinct string formats.
 
 A side-by-side comparison between the terminals supported in iteration 1 and 2 shows a steep increase in complexity:
-| Terminal Type              | Iteration 1           | Iteration 2                                         |
+| Supported Terminal         | Iteration 1           | Iteration 2                                         |
 | ---------------------------|:---------------------:| ---------------------------------------------------:|
 | Special signs              | =                     | , = [ ]                                             |
 | Single line basic string   | "Hello world"         | "Hello world"                                       |
@@ -61,12 +61,12 @@ A side-by-side comparison between the terminals supported in iteration 1 and 2 s
 | Float datatype             |         :x:           | ✔️                                                  |
 | Float infinity             |         :x:           |  ✔️ (inf, +inf, -inf)                               |
 | Float Not a Number (NaN)   |         :x:           |  ✔️ (nan, +nan, -nan)                               |
-| Unquoted key               | ✔️                    | ✔️                                                  |         
+| Unquoted key               | ✔️                    | ✔️                                                 |         
 
+The question that pops to the mind: shall this richness of input tokens have a huge impact on the grammar?
+As we shall discover later, the grammar is mildly impacted, most of the above changes are concentrated at the tokenizer level.
 
-
-Reminder: In the first [iteration](https://github.com/famished-tiger/Rley/wiki/TUTO~1a:-our-first-grammar), we learned that a Rley grammar could be constructed with a DSL called RGN.  
-In RGN, one begins first by declaring terminal symbols with the `add_terminals` method.\
+Let's go for the new grammar. In the previous [iteration](https://github.com/famished-tiger/Rley/wiki/TUTO~1a:-our-first-grammar), we learned that a Rley grammar by declaring first  terminal symbols with the `add_terminals` method.\
 So the first lines of our revised grammar look like this:
 
 ```ruby
