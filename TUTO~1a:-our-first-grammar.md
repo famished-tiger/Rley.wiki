@@ -68,7 +68,7 @@ builder = Rley::grammar_builder do
 end
 
 # Let's build a TOML grammar object
-TOMLGrammar = builder.grammar
+TOMLGrammar = builder.grammar.freeze
 ```
 The DSL in the block relies on two principles:
 1. Terminal symbols are declared first with the `add_terminal` method before one specifies syntax rules;
