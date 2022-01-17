@@ -35,8 +35,8 @@ In other words, we retain for the moment a couple of TOML features and leave the
 :x: Array of Tables \
 :x: Offset Date-Time, Local: Date-Time; Date; Time 
 
-## Before we start
-The source code for this first iteration is located [here](https://github.com/famished-tiger/Rley/tree/master/tutorial/TOML/iter_1).
+## Before we start...
+... The source code for this first iteration is located [here](https://github.com/famished-tiger/Rley/tree/master/tutorial/TOML/iter_1).
 
 ## Initial grammar
 On paper, one could build a `Rley` grammar by hand with provided classes like `Grammar`, `Production`, `NonTerminal` and `Terminal`.\
