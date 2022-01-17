@@ -10,9 +10,10 @@ Now, we raise our ambitions and aim to cover more TOML data types.
 Here are the TOML features that will be covered here:   
 :white_check_mark: Comments\
 :white_check_mark: Boolean type\
-:white_check_mark: Basic double quote strings without escape chars\
-✔️ : Basic single quote strings\
-✔️ : Triple quote strings without escape chars (single line, multi-lines)\
+:white_check_mark: Basic single-line strings\
+✔️ : Single-line literal strings\
+✔️ : Multi-line basic strings\
+✔️ : Multi-line literal strings\
 :x: Escaped strings\
 :white_check_mark: Key-value pairs\
 :white_check_mark: Unquoted Keys\
@@ -52,7 +53,7 @@ A side-by-side comparison between the terminals supported in iteration 1 and 2 s
 | Supported Terminal         | Iteration 1           | Iteration 2                                         |
 | ---------------------------|:---------------------:| ---------------------------------------------------:|
 | Special signs              | =                     | , = [ ]                                             |
-| Single line basic string   | "Hello world"         | "Hello world"                                       |
+| Single line basic string   | without escaped code  | Escape code supported                               |
 | Single line literal string |         :x:           | 'Hello workd'                                       |
 | Multi-line basic string    |         :x:           | """Python-style triple quotation marks"""           | 
 | Multi-line literal string  |         :x:           | '''triple simple quotation marks'''                 |
@@ -155,3 +156,4 @@ end
 # Let's build a TOML grammar object
 TOMLGrammar = builder.grammar.freeze
 ```
+In the next installment, we'll look at the beefier tokenizer to support most of TOML language.
