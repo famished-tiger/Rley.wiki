@@ -26,3 +26,13 @@ The next class diagram provides an overview of the `TOMLDatatype` class.
 
 The class defines an attribute, `value`, that is initialized in its sub-classes by a core Ruby class that represents the corresponding TOML value.  
 For instance, the `TOMLBoolean` class will initialize the `value` with the Ruby `true` or `false` according to its TOML counterpart.
+
+Let's look quickly to some methods of `TOMLDatatype`:
+* `initialize` method takes two arguments: a String that is the TOML representation of a literal value and an optional Symbol argument that helps to cope with different formats (say, a integer in hexadecimal format).\
+Internally, that method calls the protected method `validated_value` that can be overidden in sub-classes.
+* `==` method, useful to test the equality between to TOML data values.
+* `to_str` returns a text representation of the data value.
+* `accept` method, used to implement the `Visitor` design pattern. More on this in iteration 4.
+
+
+
