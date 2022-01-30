@@ -19,3 +19,8 @@ All these classes are descendent from the `TOMLDatatype` class; they form a hier
 
 ![TOMLDatatype hierarchy](https://github.com/famished-tiger/Rley/blob/master/www/datatype_hierachy_a.svg)
 
+### The TOMLDatatype class
+The next class diagram provides an overview of the `TOMLDatatype` class.
+
+![TOMLDatatype class](https://github.com/famished-tiger/Rley/blob/master/www/toml_datatype_class.svg)
+
