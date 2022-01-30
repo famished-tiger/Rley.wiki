@@ -1,6 +1,7 @@
 ## TOML atomic data types
 
-Here are the basic data types implemented in this second iteration:
+_Atomic_ data types are the ones that cannot be further decomposed into smaller units in TOML.  
+Here are the atomic data types implemented in this second iteration:
 | Data type | Examples                                       | Implementation |
 |-----------|------------------------------------------------|----------------|
 | Boolean   | false, true                                    | TOMLBoolean    |
@@ -8,11 +9,13 @@ Here are the basic data types implemented in this second iteration:
 | Float     | 3.1415, 6.67e-11, +inf, nan                    | TOMLFloat      |
 | String    | 'Hello', "world", '''cogito''', """ergo sum""" | TOMLString     |
 
-Missing from TOML data types [spec](https://toml.io/en/v1.0.0):
-* Date, time data types,
-* Arrays as data types,
-* Tables as data types.
-They will be covered in the next iteration.
+Missing from TOML data types [spec](https://toml.io/en/v1.0.0) are the date, time data types.  
+They will be covered in the next iteration.  
+Finally, TOML compound data types such as arrays and tables will be supported in iteration 4.
 
+## The TOML Datatype class hierarchy
+As shown, in the above table, to each TOML data type corresponds a dedicated class.  
+All these classes are descendent from the `TOMLDatatype` class; they form a hierarchy, depicted below.  
 
+![TOMLDatatype hierarchy](https://github.com/famished-tiger/Rley/blob/master/www/datatype_hierachy_a.svg)
 
