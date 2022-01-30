@@ -48,8 +48,8 @@ On the downside, we have:
 Op the advantage side:
 * Simplifies tokenizer implementation by hiding transformation details of TOML data literal representation into a Ruby value object. 
 * Modularity: improves testability
-* Room adding specific behavior required by your programming language interpreter / compiler. In fact, the `TOMLDatatype` hierarchy can be seen 
+* Room for adding specific behavior required by your programming language interpreter / compiler. In fact, the `TOMLDatatype` hierarchy can be seen 
 as an implementation of the `Decorator` design pattern.  
 
-
-
+This concludes the implementation of the TOML data types.  
+For the curious, the source file can be reached [here](https://github.com/famished-tiger/Rley/blob/master/tutorial/TOML/iter_2/toml_datatype.rb).
