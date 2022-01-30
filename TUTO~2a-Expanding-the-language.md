@@ -40,6 +40,7 @@ The source code for this iteration can be found [here](https://github.com/famish
 ### Plan for iteration 2
 As for iteration 1, We'll touch:
 * The grammar in the first place (this installment),
+* The TOML data types implementation,
 * The tokenizer; and then,
 * The parser.
 
