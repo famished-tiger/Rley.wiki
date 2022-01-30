@@ -34,5 +34,16 @@ Internally, that method calls the protected method `validated_value` that can be
 * `to_str` returns a text representation of the data value.
 * `accept` method, used to implement the `Visitor` design pattern. More on this in iteration 4.
 
+### [Design note] Is this worth?
+Defining a class for every TOML data type that is close its Ruby counterpart, is that not overkill?  
+In the context of a TOML parser, it is indeed true that the datatype classes bring little value.  
+We could live without them.
+But their advantage will show up clearly when designing a parser for a programming language.  
+In this case, the Datatype classes can be enriched with run-time specific behavior required by the interpreter (or compiler).
+In fact, the `TOMLDatatype` class hierarchy is an implementation of the `Decorator` design pattern.  
+Anyway, these classes simplify the implementation of the tokenizer, by hiding the detail on how to transform the TOML text representation of a data literal into a Ruby value object.
+
+
+
 
 
