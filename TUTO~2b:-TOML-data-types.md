@@ -36,14 +36,20 @@ Internally, that method calls the protected method `validated_value` that can be
 
 ### [Design note] Is this worth?
 Defining a class for every TOML data type that is close its Ruby counterpart, is that not overkill?  
-In the context of a TOML parser, it is indeed true that the datatype classes bring little value.  
-We could live without them.
-But their advantage will show up clearly when designing a parser for a programming language.  
-In this case, the Datatype classes can be enriched with run-time specific behavior required by the interpreter (or compiler).
-In fact, the `TOMLDatatype` class hierarchy is an implementation of the `Decorator` design pattern.  
-Anyway, these classes simplify the implementation of the tokenizer, by hiding the detail on how to transform the TOML text representation of a data literal into a Ruby value object.
+In the context of a TOML parser, it is indeed true that the datatype classes bring limited added value.  
+We could live without them...
+But this is less true if your goal is to build a full-fledged programming language interpreter or compiler.  
+So, what are pros and cons of using a Datatype class hierarchy?
 
+On the downside, we have:
+* More classes to implement
+* Some classes may add little functionality compared to the Ruby built-in data types.
 
+Op the advantage side:
+* Simplifies tokenizer implementation by hiding transformation details of TOML data literal representation into a Ruby value object. 
+* Modularity: improves testability
+* Room adding specific behavior required by your programming language interpreter / compiler. In fact, the `TOMLDatatype` hierarchy can be seen 
+as an implementation of the `Decorator` design pattern.  
 
 
 
