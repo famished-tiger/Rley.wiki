@@ -117,7 +117,7 @@ TOML tolerates a terminating comma, that is, a comma after the last element in t
 This is embodied in the second rule above.\
 The two last rules follows a common pattern for a sequence of one or more items separated by some separator.\
 
-**Rule pattern: list of one or more items separated by a given separator**\
+**Rule pattern: list of one or more items separated by a given separator**  
 ```ruby
   rule('list-items' => 'list-items SEPARATOR item')
   rule('list-items' => 'item')
@@ -157,4 +157,4 @@ end
 # Let's build a TOML grammar object
 TOMLGrammar = builder.grammar.freeze
 ```
-In the next installment, we'll look at the beefier tokenizer to support most of TOML language.
+In the next installment, we'll look at the way TOML data types are implemented in this tutorial.
