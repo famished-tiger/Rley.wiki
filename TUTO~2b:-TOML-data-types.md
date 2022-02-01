@@ -53,3 +53,4 @@ as an implementation of the [Adapter](https://github.com/davidgf/design-patterns
 
 This concludes the implementation of the TOML data types.  
 For the curious, the source file can be reached [here](https://github.com/famished-tiger/Rley/blob/master/tutorial/TOML/iter_2/toml_datatype.rb).
+In the next installment, we'll see how to implement a beefier tokenizer that is able to swallow all the data types mentioned here.
