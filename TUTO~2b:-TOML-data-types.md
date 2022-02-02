@@ -34,6 +34,17 @@ Internally, that method calls the protected method `validated_value` that can be
 * `to_str` returns a text representation of the data value.
 * `accept` method, used to implement the `Visitor` design pattern. More on this in iteration 4.
 
+As an example, here is a code snippet that illustrates the initialization of `TOMLInteger` objects:
+
+```ruby
+dec_value = TOMLInteger.new('42', :dec)
+hex_value = TOMLInteger.new('0xfaded', :hex)
+oct_value = TOMLInteger.new('0o755', :oct)
+bin_value = TOMLInteger.new('00101010', :bin)
+```
+Remark; the string parameter is the literal value in TOML.
+
+
 ### [Design note] Is this worth?
 Defining a class for every TOML data type that is close its Ruby counterpart, is that not overkill?  
 In the context of a TOML parser, it is indeed true that the datatype classes bring limited added value.  
