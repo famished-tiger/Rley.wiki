@@ -28,7 +28,7 @@ str1 = """
 
 The string `str1`should consist of two sentences, one per text line.  
 To achieve this, the tokenizer shouldn't treat newlines inside a multi-line string as white space(s) to ignore.
-One way to cope with different behavior of the behavior with respect to new lines is to resort to a state machine.
+One way to cope with different behavior of the behavior with respect to new lines is to resort to a state machine.  
 The key idea is that in its `default` state, the tokenizer considers new lines as white spaces to ignore. Otherwise, inside a multi-line string, newlines are part of the string text.
 
 
