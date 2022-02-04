@@ -1,6 +1,6 @@
 ## Two challenging details
-Given the very limited language covered in iteration, the implementation of the previous tokenizer was reasonably simple.  
-With the growing number of data types, the introduction of arrays and tables, the new tokenizer is, without surprise, somewhat more complex.  
+The implementation of the previous version of the tokenizer was reasonably simple. 
+With the bunch of data types introduced in this iteration, the support for arrays and tables, the new tokenizer is somewhat more complex.  
 But there are especially two features in TOML that complicates the tokenizer implementation:
 * Multi-line strings; and,
 * Unquoted keys that look like literal values.
