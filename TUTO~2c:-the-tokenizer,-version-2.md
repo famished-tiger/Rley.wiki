@@ -31,8 +31,9 @@ To achieve this, the tokenizer shouldn't treat newlines inside a multi-line stri
 One way to cope with different behavior of the behavior with respect to new lines is to resort to a state machine.  
 The key idea is that in its `default` state, the tokenizer considers new lines as white spaces to ignore. Otherwise, inside a multi-line string, newlines are part of the string text.
 
+![Machine state for multi-line strings (v1)](https://github.com/famished-tiger/Rley/blob/master/www/multiline_states_v1.svg)
 
 
-Explain:
-* How to cope with multi-line strings => introduce states
+TODO:
+
 * How to cope with weird key-value pairs like: false = true
