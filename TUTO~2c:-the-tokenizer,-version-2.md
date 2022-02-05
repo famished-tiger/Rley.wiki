@@ -77,7 +77,7 @@ false = true
 ___ = "underscores"
 ```
 
-Besides their awkward look, these key-value pairs are pefectly legit TOML.  
+Besides their awkward look, these key-value pairs are perfectly legit TOML.  
 Now the questions is: how can the tokenizer differentiate between `false` as a key and `false` as a data value?
 
 
