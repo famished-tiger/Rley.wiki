@@ -46,7 +46,7 @@ str1 = """
        that is the question.
        """ 
 ```
-TOML specifies that inside a multi-line string a blackslash located just before a newline means that newline must be ignored.  
+TOML specifies that inside a multi-line string a backslash (\\) located just before a newline means that newline must be ignored.  
 Hence, the previous string is totally equivalent to:
 ```
 str1 = "To be or not to be, that is the question."
@@ -55,6 +55,10 @@ This spoils the logic of our state machine. So, here is an improved version:
 
 ![Statechart for multi-line string v2](https://github.com/famished-tiger/Rley/blob/master/www/multiline_states_v2.svg)
 
-TODO:
+We added a conditional node that checks whether the character preceding a newline was a backslash (\\) or not.
+  
+We're not yet done: the text in a multi-line string can be indented. The indentation isn't part of the text and therefore be removed.
+That's not a big deal, but this contributes to the rather long code just for handling multiline strings.
 
-* How to cope with weird key-value pairs like: false = true
+
+## Unpleasant surprised with unquoted keys
