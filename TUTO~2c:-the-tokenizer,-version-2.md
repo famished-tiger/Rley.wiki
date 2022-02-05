@@ -1,5 +1,5 @@
 ## Two challenging details
-The implementation of the previous version of the tokenizer was reasonably simple. 
+The implementation of the previous version of the tokenizer was reasonably simple.  
 With the bunch of data types introduced in this iteration, the support for arrays and tables, the new tokenizer is somewhat more complex.  
 But there are especially two features in TOML that complicates the tokenizer implementation:
 * Multi-line strings; and,
@@ -34,8 +34,25 @@ This is rendered in the following statechart:
 
 ![Machine state for multi-line strings (v1)](https://github.com/famished-tiger/Rley/blob/master/www/multiline_states_v1.svg)
 
-Once initialized, the tokenizer is in `default` state. In that state, the tokenizer skips the encountered newlines: this is represented with the `newline/skip` transition.  
-When it detects the start of a multiline string (''' or """), this causes a state transition to the `multiline` state.
+At initialization, the tokenizer is in the `default` state. In this state, the tokenizer skips -discards- encountered newlines: this is represented by the `newline/skip` transition.  
+The detection of the start of a multiline string (''' or """), causes a state transition to the `multiline` state (arrow labelled `start_ml_str`).  
+In the state `mutiline`, newlines are scanned as genuine text (`newline/scan` transition).  
+The tokenizer leaves that state only it encounters the end of the string (''' or """ delimiter). In that case the tokenizer returns to its `default` state.
+
+We're not yet done: what about a multi-line string like this?
+```
+str1 = """
+       To be or not to be, \
+       that is the question.
+       """ 
+```
+TOML specifies that inside a multi-line string a blackslash located just before a newline means that newline must be ignored.  
+Hence, the previous string is totally equivalent to:
+```
+str1 = "To be or not to be, that is the question."
+```
+This spoils the logic of our state machine. So, here is an improved version:
+
 
 TODO:
 
