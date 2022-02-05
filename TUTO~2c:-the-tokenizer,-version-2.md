@@ -57,8 +57,30 @@ This spoils the logic of our state machine. So, here is an improved version:
 
 We added a conditional node that checks whether the character preceding a newline was a backslash (\\) or not.
   
-We're not yet done: the text in a multi-line string can be indented. The indentation isn't part of the text and therefore be removed.
-That's not a big deal, but this contributes to the rather long code just for handling multiline strings.
+We're not yet done: the text in a multi-line string can be indented. The indentation isn't part of the text and therefore be removed.  
+That's not a big deal, but all this explains the rather long code for just handling multiline strings.
 
 
-## Unpleasant surprise with unquoted keys
+## Unquoted keys: an unpleasant surprise
+According to the TOML specifications, an unquoted key may consists of:
+* ASCII letters,
+* ASCII digits,
+* underscore and hyphen.
+
+At first, this looks similar to lexical rules for identifiers in programming languages.  
+Well ... not really: consider the following valid examples:
+
+```
+false = true
+-3 = 4
+3.14 = 2
+___ = "underscores"
+```
+
+Besides their awkward look, these key-value pairs are pefectly legit TOML.  
+Now the questions is: how can the tokenizer differentiate between `false` as a key and `false` as a data value?
+
+
+
+
+
