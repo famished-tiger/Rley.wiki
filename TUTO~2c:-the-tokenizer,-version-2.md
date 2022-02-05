@@ -53,6 +53,7 @@ str1 = "To be or not to be, that is the question."
 ```
 This spoils the logic of our state machine. So, here is an improved version:
 
+![Statechart for multi-line string v2](https://github.com/famished-tiger/Rley/blob/master/www/multiline_states_v2.svg)
 
 TODO:
 
