@@ -29,10 +29,13 @@ str1 = """
 The string `str1`should consist of two sentences, one per text line.  
 To achieve this, the tokenizer shouldn't treat newlines inside a multi-line string as white space(s) to ignore.
 One way to cope with different behavior of the behavior with respect to new lines is to resort to a state machine.  
-The key idea is that in its `default` state, the tokenizer considers new lines as white spaces to ignore. Otherwise, inside a multi-line string, newlines are part of the string text.
+The key idea is that in its `default` state, the tokenizer considers new lines as white spaces to ignore. Otherwise, inside a multi-line string, newlines are part of the string text.  
+This is rendered in the following statechart:
 
 ![Machine state for multi-line strings (v1)](https://github.com/famished-tiger/Rley/blob/master/www/multiline_states_v1.svg)
 
+Once initialized, the tokenizer is in `default` state. In that state, the tokenizer skips the encountered newlines: this is represented with the `newline/skip` transition.  
+When it detects the start of a multiline string (''' or """), this causes a state transition to the `multiline` state.
 
 TODO:
 
