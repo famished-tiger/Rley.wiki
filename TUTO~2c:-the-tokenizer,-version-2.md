@@ -61,4 +61,4 @@ We're not yet done: the text in a multi-line string can be indented. The indenta
 That's not a big deal, but this contributes to the rather long code just for handling multiline strings.
 
 
-## Unpleasant surprised with unquoted keys
+## Unpleasant surprise with unquoted keys
