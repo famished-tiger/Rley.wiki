@@ -129,35 +129,12 @@ In order to support nested arrays, we must adapt our set of rules:
 * When a literal value is scanned then:  
   if @keyval == 1 then @keyval = 0 else do nothing
 
-Problem solved?
-Nope.
-```
-# Tokenizer will fail because of nested equal signs
-point = { x = 1, y = 2 }
-```
+The complexity for supporting genuine-looking unquoted keys demonstrates the huge impact on the tokenizer of lexemes that could be put in more than one lexical category.
 
-The use of a stack help us to program a solution that deals with inline tables:
-(*version 4*)
-* Tokenizer is in `default` state at initialization  
-  @keyval = 0  
-  @keyval_stack = []
-* When it encounters an equal sign (=) then:  
-  @keyval = 1
-* When it encounters a left bracket ([) then:  
-  @keyval += 1 # increment keyval
-* When it encounters a right bracket (]) then:  
-  if @keyval > 2 then @keyval =- 1 else @keyval = 0
-* When it encounters a left accolade({) then:  
-  @keyval_stack.push(@keyval)  
-  @keyval = 0
-* When it encounters a right accolade(}) then:  
-  @keyval = @keyval_stack.pop
-* When a literal value is scanned then:  
-  if @keyval == 1 then @keyval = 0 else do nothing
+---
 
+__Tip__: When designing a language, minimize the use of lexemes common to more than one lexical category.
 
+---
 
-
-
-
-
+This concludes the presentation of the tokenizer -version 2-. The next installment with cover the parser for iteration 2.
