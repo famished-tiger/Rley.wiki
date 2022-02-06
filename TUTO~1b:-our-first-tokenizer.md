@@ -107,7 +107,7 @@ class TOMLTokenizer
   PATT_UNQUOTED_KEY = /[A-Za-z0-9\-_]+/.freeze
   PATT_WHITESPACE = /[ \t\f]+/.freeze
 ```
-After these regex constants, a number of instance variables are declared. They are used for keeping track of the StringScanner object, line and column numbers and the current state of the tokenizer.
+After these regex constants, a number of instance variables are declared. They are used for keeping track of the StringScanner object, line and column numbers.
 
 The core processing of a `TOMLTokenizer` object lies in the `_next_token` private method.\
 Let's dive into the initial part of the method's body:
@@ -129,36 +129,35 @@ A couple of comments here:
 
 Now comes the real nitty gritty details:
 ```ruby
-      token = case state
-        when :default
-          next if scanner.skip(PATT_WHITESPACE) # Skip whitespaces
+      token = begin
+        next if scanner.skip(PATT_WHITESPACE) # Skip whitespaces
 
-          curr_ch = scanner.peek(1)
+        curr_ch = scanner.peek(1)
 
-          if curr_ch == '#'
-            # Start of comment detected...
-            scanner.skip(PATT_COMMENT) # Skip line comment
-            next
-          elsif curr_ch == '"'
-            # Start of string detected...
-            build_string_token
-          elsif (lexeme = scanner.scan(PATT_SINGLE_CHAR))
-            build_token(@@lexeme2name[curr_ch], lexeme)
-          elsif (lexeme = scanner.scan(PATT_BOOLEAN))
-            build_token('BOOLEAN', lexeme)
-          elsif (lexeme = scanner.scan(PATT_UNQUOTED_KEY))
-            build_token('UNQUOTED-KEY', lexeme)
-          else # Unknown token
-            col = scanner.pos - @line_start + 1
-            _erroneous = curr_ch.nil? ? '' : scanner.scan(/./)
-            raise ScanError, "Error: [line #{lineno}:#{col}]: Unexpected character."
-          end
-      end # case state
+        if curr_ch == '#'
+          # Start of comment detected...
+          scanner.skip(PATT_COMMENT) # Skip line comment
+          next
+        elsif curr_ch == '"'
+          # Start of string detected...
+          build_string_token
+        elsif (lexeme = scanner.scan(PATT_SINGLE_CHAR))
+          build_token(@@lexeme2name[curr_ch], lexeme)
+        elsif (lexeme = scanner.scan(PATT_BOOLEAN))
+          build_token('BOOLEAN', lexeme)
+        elsif (lexeme = scanner.scan(PATT_UNQUOTED_KEY))
+          build_token('UNQUOTED-KEY', lexeme)
+        else # Unknown token
+          col = scanner.pos - @line_start + 1
+          _erroneous = curr_ch.nil? ? '' : scanner.scan(/./)
+          raise ScanError, "Error: [line #{lineno}:#{col}]: Unexpected character."
+        end
+      end # begin
     end # until
 ```
 After all, the code is a relatively straitforward translation of the table in the requirements section.\
 Only the case of the EQUAL token requires a short explanation: the class variable `@@lexeme2name` refers to a Hash.
-This Hash object translates the '=' character into the 'EQUAL' string. This sounds a bit overkill, but we know that TOML defines other single character tokens.
+This Hash object translates the '=' character into the 'EQUAL' string. This sounds a bit overkill, but as TOML defines other single character tokens, we made the tokenizer ready for the coming extensions.
 
 This concludes the tokenizer part, now it's time to create our parser.
 
