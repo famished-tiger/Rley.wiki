@@ -1,6 +1,7 @@
 ## Two challenging details
 The implementation of the previous version of the tokenizer was reasonably simple.  
 With the bunch of data types introduced in this iteration, the support for arrays and tables, the new tokenizer is somewhat more complex.  
+
 But there are especially two features in TOML that complicates the tokenizer implementation:
 * Multi-line strings; and,
 * Unquoted keys that look like literal values.
@@ -28,7 +29,7 @@ str1 = """
 
 The string `str1`should consist of two sentences, one per text line.  
 To achieve this, the tokenizer shouldn't treat newlines inside a multi-line string as white space(s) to ignore.
-One way to cope with different behavior of the behavior with respect to new lines is to resort to a state machine.  
+One way to cope with different behavior of the behavior with respect to new lines is to use states.  
 The key idea is that in its `default` state, the tokenizer considers new lines as white spaces to ignore. Otherwise, inside a multi-line string, newlines are part of the string text.  
 This is rendered in the following statechart:
 
@@ -57,7 +58,7 @@ This spoils the logic of our state machine. So, here is an improved version:
 
 We added a conditional node that checks whether the character preceding a newline was a backslash (\\) or not.
   
-We're not yet done: the text in a multi-line string can be indented. The indentation isn't part of the text and therefore be removed.  
+We're not yet done: the text in a multi-line string can be indented. The indentation isn't part of the text and should therefore be removed.  
 That's not a big deal, but all this explains the rather long code for just handling multiline strings.
 
 
