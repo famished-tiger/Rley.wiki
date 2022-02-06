@@ -87,7 +87,8 @@ Besides their awkward look, these key-value pairs are perfectly legit TOML.
 Now the question is: how can the tokenizer distinguish between `false` as a key and `false` as a data value?  
 The quick answer is: let's introduce a new state, say `expecting_value`.  
 When the tokenizer is in the `default` state, it treats `false` as an unquoted key; whereas in `expecting_value` state the lexeme `false` is categorized as a boolean.  
-A first implementation attempt could be based on the following rules:
+A first implementation attempt could be based on the following rules:  
+(*version 1*)
 * Tokenizer is in `default` state at initialization
 * When it encounters an equal sign (=) then it jumps to the `expecting_value` state
 * When a data literal is scanned, the tokenizer returns to its `default` state.
@@ -97,7 +98,8 @@ Such logic works fine with the snippet above but fails with the following key-va
 ports = [ 8000, 8001, 8002 ]
 ```
 As an array may contain multiple data values, the tokenizer must maintain the `expecting_value`state until the closing square bracket `]`.  
-Let's attempt a second implementation with an instance variable `@keyval` and the following rules:
+Let's attempt a second implementation with an instance variable `@keyval` and the following rules:  
+(*version 2*)
 * Tokenizer is in `default` state at initialization  
   @keyval = 0
 * When it encounters an equal sign (=) then:  
@@ -114,19 +116,44 @@ This rule set works for all the above examples, but cannot cope with the followi
 nested_arrays_of_ints = [ [ 1, 2 ], [3, 4, 5] ]
 ```
 
-In order to support nested arrays, we must adapt our set of rules:
+In order to support nested arrays, we must adapt our set of rules:  
+(*version 3*)
 * Tokenizer is in `default` state at initialization  
   @keyval = 0
 * When it encounters an equal sign (=) then:  
   @keyval = 1
 * When it encounters a left bracket ([) then:  
-  @keyval = 2
+  @keyval += 1 # increment keyval
 * When it encounters a right bracket (]) then:  
-  @keyval = 0
+  if @keyval > 2 then @keyval =- 1 else @keyval = 0
 * When a literal value is scanned then:  
   if @keyval == 1 then @keyval = 0 else do nothing
 
+Problem solved?
+Nope.
+```
+# Tokenizer will fail because of nested equal signs
+point = { x = 1, y = 2 }
+```
 
+The use of a stack help us to program a solution that deals with inline tables:
+(*version 4*)
+* Tokenizer is in `default` state at initialization  
+  @keyval = 0  
+  @keyval_stack = []
+* When it encounters an equal sign (=) then:  
+  @keyval = 1
+* When it encounters a left bracket ([) then:  
+  @keyval += 1 # increment keyval
+* When it encounters a right bracket (]) then:  
+  if @keyval > 2 then @keyval =- 1 else @keyval = 0
+* When it encounters a left accolade({) then:  
+  @keyval_stack.push(@keyval)  
+  @keyval = 0
+* When it encounters a right accolade(}) then:  
+  @keyval = @keyval_stack.pop
+* When a literal value is scanned then:  
+  if @keyval == 1 then @keyval = 0 else do nothing
 
 
 
