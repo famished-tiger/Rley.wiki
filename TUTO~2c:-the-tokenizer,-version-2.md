@@ -1,8 +1,8 @@
 ## Two challenging details
-The implementation of the previous version of the tokenizer was reasonably simple.  
-With the bunch of data types introduced in this iteration, the support for arrays and tables, the new tokenizer is somewhat more complex.  
+The code of the second version of the tokenizer follows the same general pattern than its predecessor.  
+Of course, the support for additional data types, arrays and tables makes the implementation somewhat more complex.  
 
-But there are especially two features in TOML that complicates the tokenizer implementation:
+Two language features complicates the tokenizer and requires extra care:
 * Multi-line strings; and,
 * Unquoted keys that look like literal values.
 
@@ -61,6 +61,11 @@ We added a conditional node that checks whether the character preceding a newlin
 We're not yet done: the text in a multi-line string can be indented. The indentation isn't part of the text and should therefore be removed.  
 That's not a big deal, but all this explains the rather long code for just handling multiline strings.
 
+---
+
+__Tip__: If the tokenizer must treat the same input differently, introduce states to delineate these different "modes".
+
+---
 
 ## Unquoted keys: an unpleasant surprise
 According to the TOML specifications, an unquoted key may consists of:
@@ -79,8 +84,8 @@ ___ = "underscores"
 ```
 
 Besides their awkward look, these key-value pairs are perfectly legit TOML.  
-Now the questions is: how can the tokenizer differentiate between `false` as a key and `false` as a data value?
-
+Now the questions is: how can the tokenizer distinguish between `false` as a key and `false` as a data value?
+The quick answer is: let's introduce a new state, say `expecting_value`
 
 
 
