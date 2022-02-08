@@ -29,4 +29,4 @@ __Legend__:
 ✔️ : Covered in this iteration\
 :x: Unimplemented
 
-Except for the array of tables, the whole TOML language will be covered.
+In short, our goal is simple: to cover the whole TOML except for the array of tables. 
