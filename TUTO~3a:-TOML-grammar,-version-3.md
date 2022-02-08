@@ -8,7 +8,7 @@ Here are the TOML features that will be covered here:
 :white_check_mark: Basic single-line strings\
 :white_check_mark: Single-line literal strings\
 :white_check_mark: Multi-line basic strings\
-:white_check_mark Multi-line literal strings\
+:white_check_mark: Multi-line literal strings\
 :white_check_mark: Escaped strings\
 :white_check_mark: Key-value pairs\
 :white_check_mark: Unquoted Keys\
