@@ -21,7 +21,7 @@ Here are the TOML features that will be covered here:
 :white_check_mark: Simple Arrays\
 :white_check_mark: Arrays: nested; multiline; of Different Types \
 ✔️ : Inline Tables \
-:x: Array of Tables \
+✔️ : Array of Tables \
 ✔️ : Offset Date-Time, Local: Date-Time; Date; Time 
 
 __Legend__:  
@@ -29,4 +29,4 @@ __Legend__:
 ✔️ : Covered in this iteration\
 :x: Unimplemented
 
-In short, our goal is simple: to cover the whole TOML except for the array of tables. 
+Our goal is simple: to cover the whole TOML language! 
