@@ -77,5 +77,12 @@ The `date-time` rules is further refined into:
   rule('date-time' => 'LOCAL-DATE')
   rule('date-time' => 'LOCAL-TIME')
 ```
+The right-hand sides correespond to the literal presented earlier.
 
+Inline tables are specified with the following production rules:
+```
+  rule('inline-table' => 'LACCOLADE inline-table-keyvals RACCOLADE')
+  rule('inline-table-keyvals' => 'inline-table-keyvals COMMA keyval')
+  rule('inline-table-keyvals' => 'keyval')
+```
 
