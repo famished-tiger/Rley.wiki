@@ -47,7 +47,7 @@ lt2 = 00:32:00.999999 # local time
 ```
 
 # New/changes production rules
-Grammar is expanded to cover the different kinds of keys
+Grammar is expanded to cover the different kinds of keys:
 ```
   rule('key' => 'simple-key')
   rule('key' => 'dotted-key')
@@ -59,10 +59,23 @@ Grammar is expanded to cover the different kinds of keys
 Some examples of TOML keys:
 ```
 ip = 10.123.211.15.34 # Unquoted key
-"greeting" = "Hello, you" # Qutoed key
+"greeting" = "Hello, you" # Quoted key
 begin.x = 30
 end.y = 71 # Dotted key
 ```
 
+Two new kinds of values are defined:
+```
+  rule('val' => 'inline-table')
+  rule('val' => 'date-time')
+```
+
+The `date-time` rules is further refined into:
+```
+  rule('date-time' => 'OFFSET-DATE-TIME')
+  rule('date-time' => 'LOCAL-DATE-TIME')
+  rule('date-time' => 'LOCAL-DATE')
+  rule('date-time' => 'LOCAL-TIME')
+```
 
 
