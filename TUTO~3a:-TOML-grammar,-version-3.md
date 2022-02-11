@@ -38,11 +38,31 @@ Our goal is simple: to cover the whole TOML language!
 point = {x = 2.0, y = 0.5 }
 ```
 
-New literal types:
+* New literal types:
 ```
 odt3 = 1979-05-27T00:32:00.999999-07:00 # Offset date-time
 ldt2 = 1979-05-27T00:32:00.999999 # Local date-time
 ld1 = 1979-05-27 # Local date
 lt2 = 00:32:00.999999 # local time
 ```
+
+# New/changes production rules
+Grammar is expanded to cover the different kinds of keys
+```
+  rule('key' => 'simple-key')
+  rule('key' => 'dotted-key')
+  rule('simple-key' => 'QUOTED-KEY')
+  rule('simple-key' => 'UNQUOTED-KEY')
+  rule('dotted-key' => 'key DOT simple-key')
+```
+
+Some examples of TOML keys:
+```
+ip = 10.123.211.15.34 # Unquoted key
+"greeting" = "Hello, you" # Qutoed key
+begin.x = 30
+end.y = 71 # Dotted key
+```
+
+
 
