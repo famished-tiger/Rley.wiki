@@ -30,3 +30,8 @@ __Legend__:
 :x: Unimplemented
 
 Our goal is simple: to cover the whole TOML language! 
+
+## Grammar changes
+### New terminal symbols
+
+
