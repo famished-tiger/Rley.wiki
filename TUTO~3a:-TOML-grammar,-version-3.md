@@ -33,5 +33,16 @@ Our goal is simple: to cover the whole TOML language!
 
 ## Grammar changes
 ### New terminal symbols
+* New delimiters: left accolade '{' and right accolade '}' as delimiters for inline tables:
+```
+point = {x = 2.0, y = 0.5 }
+```
 
+New literal types:
+```
+odt3 = 1979-05-27T00:32:00.999999-07:00 # Offset date-time
+ldt2 = 1979-05-27T00:32:00.999999 # Local date-time
+ld1 = 1979-05-27 # Local date
+lt2 = 00:32:00.999999 # local time
+```
 
