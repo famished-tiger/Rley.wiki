@@ -47,7 +47,7 @@ lt2 = 00:32:00.999999 # local time
 ```
 
 # New/changes production rules
-Grammar is expanded to cover the different kinds of keys:
+The grammar is expanded to cover the different kinds of keys:
 ```
   rule('key' => 'simple-key')
   rule('key' => 'dotted-key')
@@ -64,25 +64,29 @@ begin.x = 30
 end.y = 71 # Dotted key
 ```
 
-Two new kinds of values are defined:
+Two rules defining the type of values are added:
 ```
   rule('val' => 'inline-table')
   rule('val' => 'date-time')
 ```
 
-The `date-time` rules is further refined into:
+The `date-time` non-terminal symbol corresponds to the following new rules:
 ```
   rule('date-time' => 'OFFSET-DATE-TIME')
   rule('date-time' => 'LOCAL-DATE-TIME')
   rule('date-time' => 'LOCAL-DATE')
   rule('date-time' => 'LOCAL-TIME')
 ```
-The right-hand sides correespond to the literal presented earlier.
+The right-hand sides match the date / time literals presented above.
 
-Inline tables are specified with the following production rules:
+The syntax of inline tables is specified with the following production rules:
 ```
   rule('inline-table' => 'LACCOLADE inline-table-keyvals RACCOLADE')
   rule('inline-table-keyvals' => 'inline-table-keyvals COMMA keyval')
   rule('inline-table-keyvals' => 'keyval')
 ```
+In plain English:
+An inline table is delimited by accolades (braces) and consists of one or more key-value pairs separated by a comma.
+
+
 
