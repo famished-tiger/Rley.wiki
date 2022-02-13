@@ -21,25 +21,18 @@ Earlier, our TOML implementation supported only unquoted keys, this time we want
 "this is a quoted key" = true
 ```
 
-A quoted key resembles closely to a string, one may be therefore tempted to represent it with a `TOMLString` instance.
+A quoted key resembles closely to a string, one may be therefore tempted to represent it with a `TOMLString` instance.  
 This would be incorrect, although quoted keys and strings look similar they differ from a syntax point of view:
 - A quoted key may appear on the left-hand side of a key-value pair,
 - A string, as a data value, is allowed on the right side only.
 Furthermore, they are semantically different: a quoted key is ... a key.
 
-
-
-
-As TOML was designed as a configuration file format, it is not a surprise that it provides a relatively rich set of date and time data values.  
+### The date/time classes 
 
 Here are the date / time data types implemented in this third iteration:
-| TOML Data type | Examples                                       | Implementation |
-|----------------|------------------------------------------------|----------------|
-| Boolean        | false, true                                    | TOMLBoolean    |
-| Integer        | -42, 0xface, 0o1234, 0b1101001                 | TOMLInteger    |
-| Float          | 3.1415, 6.67e-11, +inf, nan                    | TOMLFloat      |
-| String         | 'Hello', "world", '''cogito''', """ergo sum""" | TOMLString     |
-
-Missing from TOML data types [spec](https://toml.io/en/v1.0.0) are the date, time data types.  
-They will be covered in the next iteration.  
-TOML compound data types such as arrays and tables will be fully supported in iteration 4.
+| TOML Data type  | Examples                  | Implementation     |
+|-----------------|---------------------------|--------------------|
+| Offset Date-Time| 1979-05-27T00:32:00-07:00 | TOMLOffsetDateTime |
+| Local Date-Time | 1979-05-27T07:32:00       | TOMLLocalDateTime  |
+| Local Date      | 1979-05-27                | TOMLLocalDate      |
+| Local Time      | 7:32:00                   | TOMLLocalTime      |
