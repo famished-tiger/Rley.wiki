@@ -30,7 +30,7 @@ For instance, the `TOMLBoolean` class will initialize the `value` with the Ruby 
 Let's look quickly to some methods of `TOMLDatatype`:
 * `initialize` method takes two arguments: a String that is the TOML representation of a literal value and an optional Symbol argument that helps to cope with different formats (say, a integer in hexadecimal format).\
 Internally, that method calls the protected method `validated_value` that can be overidden in sub-classes.
-* `==` method, useful to test the equality between to TOML data values.
+* `==` method, useful to test the equality between two TOML data values.
 * `to_str` returns a text representation of the data value.
 * `accept` method, used to implement the `Visitor` design pattern. More on this in iteration 4.
 
