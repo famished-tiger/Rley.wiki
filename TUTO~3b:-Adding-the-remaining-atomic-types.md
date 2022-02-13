@@ -8,7 +8,7 @@ require_relative '../iter_2/toml_datatype'
 
 In other words, we reuse “as is” the data types already implemented in the previous iteration.  
 That's a pretty good news.  
-Furthermore, the new data classes fit neatly in the existing data type hierarchy:  
+What is more, the new data classes fit neatly in the existing data type hierarchy:  
  
 ![Expanded data type hierachy](https://github.com/famished-tiger/Rley/blob/master/www/datatype_hierarchy_b.svg)
 Legend:
@@ -25,6 +25,7 @@ A quoted key resembles closely to a string, one may be therefore tempted to repr
 This would be incorrect, although quoted keys and strings look similar they differ from a syntax point of view:
 - A quoted key may appear on the left-hand side of a key-value pair,
 - A string, as a data value, is allowed on the right side only.
+
 Furthermore, they are semantically different: a quoted key is ... a key.
 
 ### The date/time classes 
