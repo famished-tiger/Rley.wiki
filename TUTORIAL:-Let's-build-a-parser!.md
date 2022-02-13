@@ -45,7 +45,7 @@ role = "backend"
 
 
 Our challenge is at the end of the tutorial to:
-* Build a parser that can read this sample document and generate a parse tree from it.
+* Build a parser that can read this sample document and generate an abstract syntax tree (AST) from it.
 * Convert the parsed input into the following Ruby data structure:
 
 ```ruby
