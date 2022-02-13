@@ -17,7 +17,7 @@ TOML compound data types such as arrays and tables will be fully supported in it
 As shown, in the above table, to each TOML data type corresponds a dedicated class.  
 All these classes are descendent from the `TOMLDatatype` class; they form a hierarchy, depicted below.  
 
-![TOMLDatatype hierarchy](https://github.com/famished-tiger/Rley/blob/master/www/datatype_hierachy_a.svg)
+![TOMLDatatype hierarchy](https://github.com/famished-tiger/Rley/blob/master/www/datatype_hierarchy_a.svg)
 
 ### The TOMLDatatype class
 The next class diagram provides an overview of the `TOMLDatatype` class.
