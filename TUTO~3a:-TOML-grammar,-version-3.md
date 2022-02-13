@@ -140,5 +140,9 @@ end
 TOMLGrammar = builder.grammar.freeze
 ```
 
+Although, this grammar covers the whole, it will be still changed in the next iteration.  
+Future changes will aim the generation of ASTs (Abstract Syntax Trees).
+Also, we will introduce  more advanced features to write down production rules.
+
 In the next installment, we'll look at the implementation of the new atomic literal values, namelly the different types of date/time value.
 
