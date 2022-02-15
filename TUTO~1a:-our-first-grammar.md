@@ -71,7 +71,7 @@ end
 TOMLGrammar = builder.grammar.freeze
 ```
 The DSL in the block relies on two principles:
-1. Terminal symbols are declared first with the `add_terminal` method before one specifies syntax rules;
+1. Terminal symbols are declared first with the `add_terminals` method before one specifies syntax rules;
 2. The first rule is considered as the main (i.e. top-level) rule.
 
 _Side note: we gave the DSL a pompuous name: the_ **Rley Grammar Notation**, **RGN** _in short_.
