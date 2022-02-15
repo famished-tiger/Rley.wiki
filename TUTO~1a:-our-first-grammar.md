@@ -5,7 +5,7 @@ Thomas Sowell
 
 In this first iteration, we'll learn how:
 * Create a grammar in Rley,
-* Write a first tokenizer (aka lexer, scanner); then
+* Write a first tokenizer (aka lexer, scanner); then,
 * Build a parser and visualize its results.
 
 As this is quite some ground to cover, something has to yield. The trade-off is that we'll deal first with a very limited subset of TOML.
