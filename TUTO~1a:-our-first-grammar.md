@@ -41,7 +41,7 @@ In other words, we retain for the moment a couple of TOML features and leave the
 ## Initial grammar
 On paper, one could build a `Rley` grammar by hand with provided classes like `Grammar`, `Production`, `NonTerminal` and `Terminal`.\
 In practice, it is much more convenient to rely on the **Builder** design pattern to create our first grammar.\
-In that option, the grammar construction is a two-step process:
+With that option in the pocket, the grammar construction becomes essentially a two-step process:
 1. Create a builder object with the `Rley::grammar_builder` method and provide it a block code that specifies the grammar to generate...
 2. ... then ask the builder object to generate the desired grammar.
 
