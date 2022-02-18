@@ -19,22 +19,11 @@ All these classes are descendent from the `TOMLDatatype` class; they form a hier
 
 ![TOMLDatatype hierarchy](https://github.com/famished-tiger/Rley/blob/master/www/datatype_hierarchy_b.svg)
 
-### The TOMLDatatype class
+The TOMLDatatype class was intoduced in [iteration 1](https://github.com/famished-tiger/Rley/wiki/TUTO~1b:-On-key-value-pairs#the-toml-datatype-class-hierarchy)
+
 The next class diagram provides an overview of the `TOMLDatatype` class.
 
-![TOMLDatatype class](https://github.com/famished-tiger/Rley/blob/master/www/toml_datatype_class.svg)
-
-The class defines an attribute, `value`, that is initialized in its sub-classes by a core Ruby class that represents the corresponding TOML value.  
-For instance, the `TOMLBoolean` class will initialize the `value` with the Ruby `true` or `false` according to its TOML counterpart.
-
-Let's look quickly to some methods of `TOMLDatatype`:
-* `initialize` method takes two arguments: a String that is the TOML representation of a literal value and an optional Symbol argument that helps to cope with different formats (say, a integer in hexadecimal format).\
-Internally, that method calls the protected method `validated_value` that can be overidden in sub-classes.
-* `==` method, useful to test the equality between two TOML data values.
-* `to_str` returns a text representation of the data value.
-* `accept` method, used to implement the `Visitor` design pattern. More on this in iteration 4.
-
-As an example, here is a code snippet that illustrates the initialization of `TOMLInteger` objects:
+Here is a code snippet that illustrates the initialization of `TOMLInteger` objects:
 
 ```ruby
 dec_value = TOMLInteger.new('42', :dec)
