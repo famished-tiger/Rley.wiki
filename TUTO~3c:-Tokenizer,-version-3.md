@@ -20,8 +20,8 @@ In other words, the literal __1979-05-27 07:32:00__ is a TOML Local Date-Time li
 One way to cope with such potential ambiguities is to use the following heuristic:
 
 ---
-Tip: In case of an ambiguous prefix, match longest possible token first.  
-In case of a lexeme that may be the prefix of different tokens, try to match the longest possible token in the first place.  
+__Tip__: In case of an ambiguous prefix, match longest possible lexeme first.  
+In case of a lexeme that may be the prefix of different tokens, try to match the longest possible lexeme in the first place.  
 Example:  
 Assume that the tokenizer scans the following characters: `2001`; can we deduce that this is an integer literal?  
 Not if it is followed by the sequence `.42`, in that case it is the prefix of the real number `2001.42` (longer literal).  
