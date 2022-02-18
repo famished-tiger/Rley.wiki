@@ -10,7 +10,7 @@ Keys and values will be implemented with their specific classes `TOMLKey` and `T
 
 
 ## The TOML Datatype class hierarchy
-As shown, in the above table, to each TOML data type corresponds a dedicated class.  
+As shown below, to each TOML data type corresponds a dedicated class.  
 All these classes are descendent from the `TOMLDatatype` class; they form a hierarchy, depicted below.  
 
 ![TOMLDatatype hierarchy](https://github.com/famished-tiger/Rley/blob/master/www/datatype_hierarchy_a.svg)
@@ -22,6 +22,7 @@ The next class diagram provides an overview of the `TOMLDatatype` class.
 
 The class defines an attribute, `value`, that is initialized in its sub-classes by a core Ruby class that represents the corresponding TOML value.  
 For instance, the `TOMLBoolean` class will initialize the `value` with the Ruby `true` or `false` according to its TOML counterpart.
+The `TOMLDatatype` hierarchy can be seen as an implementation of the [Adapter](https://github.com/davidgf/design-patterns-in-ruby/blob/master/adapter.md) design pattern. 
 
 Let's look quickly to some methods of `TOMLDatatype`:
 * `initialize` method takes two arguments: a String that is the TOML representation of a literal value and an optional Symbol argument that helps to cope with different formats (say, a integer in hexadecimal format).\
@@ -55,8 +56,7 @@ On the downside, we have:
 Op the advantage side:
 * Simplifies tokenizer implementation by hiding transformation details of TOML data literal representation into a Ruby value object. 
 * Modularity: improves testability
-* Room for adding specific behavior required by your programming language interpreter / compiler. In fact, the `TOMLDatatype` hierarchy can be seen 
-as an implementation of the [Adapter](https://github.com/davidgf/design-patterns-in-ruby/blob/master/adapter.md) design pattern.  
+* Room for adding specific behavior required by your programming language interpreter / compiler.  
 
 This concludes the implementation of the TOML data types.  
 For the curious, the source file can be reached [here](https://github.com/famished-tiger/Rley/blob/master/tutorial/TOML/iter_2/toml_datatype.rb).  
