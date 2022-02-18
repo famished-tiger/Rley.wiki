@@ -31,17 +31,6 @@ Internally, that method calls the protected method `validated_value` that can be
 * `to_str` returns a text representation of the data value.
 * `accept` method, used to implement the `Visitor` design pattern. More on this in iteration 4.
 
-As an example, here is a code snippet that illustrates the initialization of `TOMLInteger` objects:
-
-```ruby
-dec_value = TOMLInteger.new('42', :dec)
-hex_value = TOMLInteger.new('0xfaded', :hex)
-oct_value = TOMLInteger.new('0o755', :oct)
-bin_value = TOMLInteger.new('00101010', :bin)
-```
-Remark; the string parameter is the literal value in TOML.
-
-
 ### [Design note] Is this worth?
 Defining a class for every TOML data type that is close its Ruby counterpart, is that not overkill?  
 In the context of a TOML parser, it is indeed true that the datatype classes bring limited added value.  
@@ -54,12 +43,13 @@ On the downside, we have:
 * Some classes may add little functionality compared to the Ruby built-in data types.
 
 Op the advantage side:
-* Simplifies tokenizer implementation by hiding transformation details of TOML data literal representation into a Ruby value object. 
-* Modularity: improves testability
+* Simplified tokenizer implementation by hiding transformation details of TOML data literal representation into a Ruby value object. 
+* Improved modularity: improves testability
 * Room for adding specific behavior required by your programming language interpreter / compiler.  
 
 This concludes the implementation of the TOML data types.  
-For the curious, the source file can be reached [here](https://github.com/famished-tiger/Rley/blob/master/tutorial/TOML/iter_2/toml_datatype.rb).  
-In the next installment, we'll see how to implement a beefier tokenizer that is able to swallow all the data types mentioned here.
+For the curious, the source file can be reached [here](https://github.com/famished-tiger/Rley/blob/master/tutorial/TOML/iter_1/toml_datatype.rb).  
+ 
+In the next installment, we'll see how to implement an initial tokenizer.
 
 
