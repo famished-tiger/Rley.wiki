@@ -13,7 +13,7 @@ Missing from TOML data types [spec](https://toml.io/en/v1.0.0) are the date, tim
 They will be covered in the next iteration.  
 TOML compound data types such as arrays and tables will be fully supported in iteration 4.
 
-## The TOML Datatype class hierarchy
+## The updated TOML Datatype class hierarchy
 As shown, in the above table, to each TOML data type corresponds a dedicated class.  
 All these classes are descendent from the `TOMLDatatype` class; they form a hierarchy, depicted below.  
 
