@@ -5,3 +5,30 @@ Since our goal is to cover the complete TOML language, this tokenizer version wi
 * Inline tables.
 
 ## Tokenizing dates and times
+
+A difficulty with the recognition of date datatypes is that they can start the same way.  
+Take for instance the three following date literals:
+| TOML Data type  | Examples                  |
+|-----------------|---------------------------|
+| Offset Date-Time| 1979-05-27T00:32:00-07:00 |
+| Local Date-Time | 1979-05-27T07:32:00       |
+| Local Date      | 1979-05-27                |
+
+The issue is even greater when one realizes that the T delimiter can be replaced by a space character.  
+In other words, the literal __1979-05-27 07:32:00__ is a TOML Local Date-Time literal, not a sequence of a Local Time followed by a Local Time.
+
+One way to cope with such potential ambiguities is to use the following heuristic:
+
+---
+Tip: In case of an ambiguous prefix, match longest possible token first.  
+In case of a lexeme that may be the prefix of different tokens, try to match the longest possible token in the first place.  
+Example:  
+Assume that the tokenizer scans the following characters: `2001`; can we deduce that this is an integer literal?  
+Not if it is followed by the sequence `.42`, in that case it is the prefix of the real number `2001.42` (longer literal).  
+Therefore, the ordering of match tests in the tokenizer counts: test first that the current input matches a real/float number, then an integer literal.
+
+---
+
+
+
+
