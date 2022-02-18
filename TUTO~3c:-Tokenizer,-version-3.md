@@ -29,6 +29,8 @@ Therefore, the ordering of match tests in the tokenizer counts: test first that 
 
 ---
 
-In the case of date literals, the tokinizer must first check whether the input matches an Offset Date-Time, if not, then try to match a Local Date-Time, if not then a Local Date.
+In the case of date literals, the tokenizer should check first whether the input matches an Offset Date-Time; if not, then try to match a Local Date-Time; if not then a Local Date.
 
+## Dotted keys
+TODO
 
