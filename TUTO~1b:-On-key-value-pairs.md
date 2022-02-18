@@ -8,10 +8,13 @@ must not be seen as an assignment of the variable `title` with the string value 
 
 Keys and values will be implemented with their specific classes `TOMLKey` and `TOMLDatatype`.
 
+## The TOML key class hierarchy
+TOML defines different "flavours" of keys, hence the class `UnquotedKey` was made a subclass of `TOMLKey` class.  
+![Key class hierarchy](https://github.com/famished-tiger/Rley/blob/master/www/key_hierarchy_a.svg)
 
 ## The TOML Datatype class hierarchy
-As shown below, to each TOML data type corresponds a dedicated class.  
-All these classes are descendent from the `TOMLDatatype` class; they form a hierarchy, depicted below.  
+As shown below, to each TOML data type supported in iteration 1 corresponds a dedicated class.  
+All the classes are descendent from the `TOMLDatatype` class; they form a hierarchy, depicted below.  
 
 ![TOMLDatatype hierarchy](https://github.com/famished-tiger/Rley/blob/master/www/datatype_hierarchy_a.svg)
 
