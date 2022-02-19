@@ -32,5 +32,30 @@ Therefore, the ordering of match tests in the tokenizer counts: test first that 
 In the case of date literals, the tokenizer should check first whether the input matches an Offset Date-Time; if not, then try to match a Local Date-Time; if not then a Local Date.
 
 ## Dotted keys
-TODO
+Dotted keys are used to define nested keyvals. The dot can be preceded or followed by space characters.  
+A dotted key can combine both unquoted and quoted keys.
+So the following examples are perfectly valid TOML dotted keys:
+```
+a.b.c = 1
+a. b . d = 2
+a."b"  .   "e" = 3
+a.".b"."f" = 4
+```
+
+The fact that the dot has a special meaning for keys leads to funny consequences.
+Take for instance the following keyval pair:
+```
+3.14 = "pi"
+```
+At first sight, the key is the real number __3.14__ ... Wrong!  
+The key is __3__ with a sub-key __14__ that is associated with the string "pi".  
+In JSON, the equivalent case could be written as:
+```json
+{
+  "3": {
+  "14": "pi"
+  }
+}
+```
+
 
