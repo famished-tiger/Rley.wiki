@@ -42,7 +42,7 @@ a."b"  .   "e" = 3
 a.".b"."f" = 4
 ```
 
-The fact that the dot has a special meaning for keys leads to funny consequences.
+The fact that the dot has a special meaning for keys leads to funny consequences.  
 Take for instance the following keyval pair:
 ```
 3.14 = "pi"
