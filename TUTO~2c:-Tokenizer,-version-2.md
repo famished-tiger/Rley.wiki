@@ -74,7 +74,7 @@ According to the TOML specifications, an unquoted key may consists of:
 * underscore and hyphen.
 
 At first, this looks similar to lexical rules for identifiers in programming languages.  
-Well ... not really: consider the following valid examples:
+Well ... not really: consider the following valid and odd looking TOML keyvals:
 
 ```
 false = true
@@ -82,8 +82,7 @@ false = true
 3.14 = 2
 ___ = "underscores"
 ```
-
-Besides their awkward look, these key-value pairs are perfectly legit TOML.  
+  
 Now the question is: how can the tokenizer distinguish between `false` as a key and `false` as a data value?  
 The quick answer is: let's introduce a new state, say `expecting_value`.  
 When the tokenizer is in the `default` state, it treats `false` as an unquoted key; whereas in `expecting_value` state the lexeme `false` is categorized as a boolean.  
@@ -111,12 +110,41 @@ Let's attempt a second implementation with an instance variable `@keyval` and th
 * When a literal value is scanned then:  
   if @keyval == 1 then @keyval = 0 else do nothing
 
-This rule set works for all the above examples, but cannot cope with the following example:
-```
-nested_arrays_of_ints = [ [ 1, 2 ], [3, 4, 5] ]
+The next diagram illustrates how the value `@keyval` should change when the tokenizer processes the following key-value pair:
+```toml
+ports = [ 8000, 8001, 8002 ]
 ```
 
-In order to support nested arrays, we must adapt our set of rules:  
+```
+@keyval evolution
+2              +------------------+     
+               |                  |
+1            +-+                  |
+             |                    |
+0      ------+                    +-
+input: ports = [ 8000, 8001, 8002 ]
+```
+
+
+This rule set works for all the above examples, but fail with the next one:
+```
+nested_array_of_ints = [ 1, [2, 3] ]
+```
+
+To solve the case of nested arrays, the `@keyval` variable should vary as follows:
+```
+@keyval evolution
+3                                  +----+
+                                   |    |
+2                             +----+    +-+     
+                              |           |
+1                           +-+           |
+                            |             |
+0      ---------------------+             +-
+input: nested_array_of_ints = [ 1, [2, 3] ]
+```
+
+This evolution can be captured with an amended set of rules:  
 (*version 3*)
 * Tokenizer is in `default` state at initialization  
   @keyval = 0
@@ -128,6 +156,8 @@ In order to support nested arrays, we must adapt our set of rules:
   if @keyval > 2 then @keyval =- 1 else @keyval = 0
 * When a literal value is scanned then:  
   if @keyval == 1 then @keyval = 0 else do nothing
+
+
 
 The complexity for supporting genuine-looking unquoted keys demonstrates the huge impact on the tokenizer of lexemes that could be put in more than one lexical category.
 
