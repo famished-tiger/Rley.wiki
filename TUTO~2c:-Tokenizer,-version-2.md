@@ -126,8 +126,9 @@ ports = [ 8000, 8001, 8002 ]
 input: ports = [ 8000, 8001, 8002 ]
 ```
 
+### @keyval handling: final version
 
-This rule set works for all the above examples, but fail with the next one:
+The last rule set works for all the above examples, but fail with the next one:
 ```
 nested_array_of_ints = [ 1, [2, 3] ]
 ```
