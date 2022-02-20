@@ -1,6 +1,7 @@
 ## The challenges
 Since our goal is to cover the complete TOML language, this tokenizer version will fill the remaining gaps:
 * Recognizing date and time data types,
+* Quoted keys,
 * Dotted keys; and,
 * Inline tables.
 
@@ -30,6 +31,9 @@ Therefore, the ordering of match tests in the tokenizer counts: test first that 
 ---
 
 In the case of date literals, the tokenizer should check first whether the input matches an Offset Date-Time; if not, then try to match a Local Date-Time; if not then a Local Date.
+
+## Quoted keys
+
 
 ## Dotted keys
 Dotted keys are used to define nested keyvals. The dot can be preceded or followed by space characters.  
