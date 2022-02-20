@@ -72,6 +72,11 @@ In JSON, the equivalent case could be written as:
 ```
 
 ## Inline tables
-
+TOML allows a shorthand notation for nested key-value pairs.  
+The following line:
+```toml
+origin = { x = 10, y = 23 }
+```
+spoils the @keyval logic we 
 
 
