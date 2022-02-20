@@ -157,7 +157,9 @@ This evolution can be captured with an amended set of rules:
 * When a literal value is scanned then:  
   if @keyval == 1 then @keyval = 0 else do nothing
 
+This rule set can be translated into the following statechart:
 
+![Keyval scanning states](https://github.com/famished-tiger/Rley/blob/master/www/expecting_value_states_v1.svg)
 
 The complexity for supporting genuine-looking unquoted keys demonstrates the huge impact on the tokenizer of lexemes that could be put in more than one lexical category.
 
