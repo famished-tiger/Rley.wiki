@@ -91,6 +91,6 @@ In short:
 * When it finds a closing brace '}', the current integer value is popped and the previous one becomes the top again.
 * Else, the value taken by the top of stack follows the same rules as for the `@keyval` variable.
 
-
+Having tackled the challenges for the tokenizer, we can jump to the last installment for this iteration.
 
 
