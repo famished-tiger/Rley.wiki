@@ -92,12 +92,13 @@ A first implementation attempt could be based on the following rules:
 * When it encounters an equal sign (=) then it jumps to the `expecting_value` state
 * When a data literal is scanned, the tokenizer returns to its `default` state.
 
-Such logic works fine with the snippet above but fails with the following key-value pair:
+## Enter the arrays
+The above logic works fine with the snippet above but fails with the following key-value pair:
 ```
 ports = [ 8000, 8001, 8002 ]
 ```
 As an array may contain multiple data values, the tokenizer must maintain the `expecting_value`state until the closing square bracket `]`.  
-Let's attempt a second implementation with an instance variable `@keyval` and the following rules:  
+Let's attempt a second implementation with an instance variable called `@keyval` and the following rules:  
 (*version 2*)
 * Tokenizer is in `default` state at initialization  
   @keyval = 0
