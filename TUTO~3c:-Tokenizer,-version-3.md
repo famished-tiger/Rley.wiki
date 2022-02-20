@@ -77,6 +77,13 @@ The following line:
 ```toml
 origin = { x = 10, y = 23 }
 ```
-spoils the @keyval logic we 
+breaks the [@keyval logic](https://github.com/famished-tiger/Rley/wiki/TUTO~2c:-Tokenizer,-version-2#keyval-handling-final-version) we devised in the previous version.
+As a reminder, the purpose of the `@keyval` instance variable was to separate situations where the tokenizer expects a key from the ones where it expects a value (simple or compound).  
+The last example demonstrates that within an inline table, the tokenizer can switch from one mode to another multiple times in the same line.
+To further complicate matters, inline tables can be nested; and this calls for a significant alteration of the keyval logic.
+
+This can solved by making use of a stack that keeps track of the keyval values.
+
+
 
 
