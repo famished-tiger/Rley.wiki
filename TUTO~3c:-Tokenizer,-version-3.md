@@ -33,7 +33,16 @@ Therefore, the ordering of match tests in the tokenizer counts: test first that 
 In the case of date literals, the tokenizer should check first whether the input matches an Offset Date-Time; if not, then try to match a Local Date-Time; if not then a Local Date.
 
 ## Quoted keys
+TOML allows keys to be quoted:
+```toml
+  "greeting" = "Hello, world!"
+ 'optimize all' = true
+ """triple""" = "quotes"
+```
 
+Quoted keys look very closely to string literals, how does the TOML tokenizer make the difference?  
+Luckily, we solved a similar situation with [unquoted keys](https://github.com/famished-tiger/Rley/wiki/TUTO~2c:-Tokenizer,-version-2#unquoted-keys-an-unpleasant-surprise) by introducing `default` and `expecting_value` states.  
+If in `default` state and the tokenizer encounters a quoted literal, it will categorize the input as a quoted key.
 
 ## Dotted keys
 Dotted keys are used to define nested keyvals. The dot can be preceded or followed by space characters.  
@@ -61,5 +70,8 @@ In JSON, the equivalent case could be written as:
   }
 }
 ```
+
+## Inline tables
+
 
 
