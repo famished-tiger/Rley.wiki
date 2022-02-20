@@ -82,7 +82,14 @@ As a reminder, the purpose of the `@keyval` instance variable was to separate si
 The last example demonstrates that within an inline table, the tokenizer can switch from one mode to another multiple times in the same line.
 To further complicate matters, inline tables can be nested; and this calls for a significant alteration of the keyval logic.
 
-This can solved by making use of a stack that keeps track of the keyval values.
+This can solved by making use of a __stack__ that keeps track of the keyval values.
+In short:
+* The instance variable `@keyval` is replaced by the variable `keyval_stack`.
+* The top of the stack works like the older `@keyval` variable
+* At initialization, the stack has one integer value set to zero (the equivalent of `default` state)
+* When the tokenizer finds an opening brace '{', a new zero value is pushed on the stack.
+* When it finds a closing brace '}', the current integer value is popped and the previous one becomes the top again.
+* Else, the value taken by the top of stack follows the same rules as for the `@keyval` variable.
 
 
 
