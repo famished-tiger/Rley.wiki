@@ -3,11 +3,11 @@
 In the previous iteration, it was said that the grammar covered the complete TOML language.  
 Why this installment on grammar?
 
-Well, we'll cover here advanced grammar topics that will help us to generate AST (Abstract Syntax Tree).  
+Well, we'll cover here advanced grammar topics that will help later to generate AST (Abstract Syntax Tree).  
 On the menu:
-- The *, + and ? quantifiers
-- Rule tags; and,
-- AST builder.
+- The *, + and ? quantifiers,
+- Grouping symbols; and,
+- Rule tags.
 
 
 ## *, + and ? quantifiers
@@ -37,6 +37,18 @@ The RGN (Rley Grammar Notation) DSL supports the following quantifiers:
 | ?          | zero of one (i.e. optional) | 'integer' => 'sign? DIGIT+'    |
 | *          | zero or more repetition     | 'toml' => 'expression*'        |
 | +          | one or more repetition      | 'unsigned_integer' => 'DIGIT+' |
+
+## Grouping symbols
+The quantifiers are postfix operators, that is, they must be placed after the symbol to be repeated.  
+But sometimes, one wants to repeat a sequence of symbols instead of one single symbol.  
+This is where the use of parentheses ( and ) are handy as a mean to group the enclosed symbol and apply the quantifier to the whole.  
+The new grammar version contains examples of grouping:
+```ruby
+  rule('array-values' => 'val (COMMA val)*')
+```
+The above rule reads as follows: an array of values consists of one value or more values separated by commas.
+
+
 
 
 
