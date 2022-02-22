@@ -32,11 +32,11 @@ The single rule above replaces the following ones found in the previous iteratio
 In other words, the use of the star quantifier allows us to get rid of the `expr-list` rules.
 
 The RGN (Rley Grammar Notation) DSL supports the following quantifiers:
-| Quantifier | Meaning | Example |
-|------------|---------|---------|
-| ?          | zero of one (i.e. optional) |'toml' => 'expression*' |
-| *          | zero or more                | |
-| +          | one or more                 | 'integer' => DIGIT+ |
+| Quantifier | Meaning                     | Example                        |
+|------------|-----------------------------|--------------------------------|
+| ?          | zero of one (i.e. optional) | 'integer' => 'sign? DIGIT+'    |
+| *          | zero or more repetition     | 'toml' => 'expression*'        |
+| +          | one or more repetition      | 'unsigned_integer' => 'DIGIT+' |
 
 
 
