@@ -1,1 +1,42 @@
-TODO
+## What's on the menu?
+
+In the previous iteration, it was said that the grammar covered the complete TOML language.  
+Why this installment on grammar?
+
+Well, we'll cover here advanced grammar topics that will help us to generate AST (Abstract Syntax Tree).  
+On the menu:
+- The *, + and ? quantifiers
+- Rule tags; and,
+- AST builder.
+
+
+## *, + and ? quantifiers
+
+The grammar has changed significantly, already from the start rule:
+```ruby
+  rule('toml' => 'expression*').tag 'toml'
+```
+
+If we leave the tag aside, the key change in this rule is the presence of the * sign just after the `expression` grammar symbol.  
+As in regular expressions, the star means 'zero or more' occurrence of the preceding symbol.  
+Therefore, the above rule in plain English can be read as follows: 
+"A TOML (file) consists of zero or more expressions".
+
+The single rule above replaces the following ones found in the previous iteration:
+```ruby
+  rule('toml' => 'expr-list')
+  rule('expr-list' => 'expr-list expression')
+  rule('expr-list' => '')
+```
+
+In other words, the use of the star quantifier allows us to get rid of the `expr-list` rules.
+
+The RGN (Rley Grammar Notation) DSL supports the following quantifiers:
+| Quantifier | Meaning | Example |
+|------------|---------|---------|
+| ?          | zero of one (i.e. optional) |'toml' => 'expression*' |
+| *          | zero or more                | |
+| +          | one or more                 | 'integer' => DIGIT+ |
+
+
+
