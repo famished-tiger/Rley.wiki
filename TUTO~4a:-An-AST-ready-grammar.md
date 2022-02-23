@@ -48,7 +48,17 @@ The new grammar version contains examples of grouping:
 ```
 The above rule reads as follows: an array of values consists of one value or more values separated by commas.
 
-## Rule tag
+## Rule tags
+If one reads the very first lines of the grammar:
+```ruby
+  rule('toml' => 'expression*').tag 'toml'
+
+  rule('expression' => 'keyval')
+  rule('expression' => 'table').tag 'table_expr'
+  rule('keyval' => 'key EQUAL val').tag 'keyval'
+  rule('key' => 'simple-key')
+  rule('key' => 'dotted-key').tag 'dotted_key'
+```
 
 
 
