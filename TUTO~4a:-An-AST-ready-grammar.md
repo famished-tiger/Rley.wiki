@@ -64,16 +64,16 @@ If one reads the very first lines of the grammar:
 
 ... one can easily spot rules "annotated" with a tag (in reality, these are calls to a `tag` method).  
 The `tag` method associates a name with a given rule. That name, in turn, is used to activate a programmer-defined method.
-These custom methods allow to run specific actions to build AST nodes related to the grammar rule under consideration.
-The
+These custom methods allow to run specific actions to build AST nodes related to the grammar rule under consideration.  
+Details about these tags-based methods will be exposed in a later installment about AST building;
 
 Why are these methods not directly inline with the rules (like many parser generators) do?
 It's deliberate choice...  
 By moving the "semantic actions" elsewhere, we end up with:
 1. More readable grammar specifications uncluttered by AST building code
   A counter-example is the [grammar file](https://github.com/ruby/ruby/blob/master/parse.y) of the official Ruby language: it's over 14 000 lines long with grammar rules and C code for the semantic actions completely interwoven.
-2. Increased code reuse
-  Look at the two last rules: they have the same tags: the same method will be called.
+2. Increased code reuse  
+  Look at the two last rules: they have the same tags: the same method will be called. You don't need 
 3. Ability to use the same grammar to build different kinds of AST 
   That's useful if you plan to generate very different results for the same inputs.
 
