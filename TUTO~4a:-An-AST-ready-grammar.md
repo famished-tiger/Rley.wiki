@@ -73,11 +73,11 @@ By moving the "semantic actions" elsewhere, we end up with:
 1. More readable grammar specifications uncluttered by AST building code
   A counter-example is the [grammar file](https://github.com/ruby/ruby/blob/master/parse.y) of the official Ruby language: it's over 14 000 lines long with grammar rules and C code for the semantic actions completely interwoven.
 2. Increased code reuse  
-  Look at the two last rules: they have the same tags: the same method will be called. You don't need 
+  Look at the two last rules: they have the same tags: hence, the same method will be called. That's reuse across rules.
 3. Ability to use the same grammar to build different kinds of AST 
   That's useful if you plan to generate very different results for the same inputs.
 
-
+In the next installment, we'll detail the building blocks of an AST (Abstract Syntax Tree)
 
 
 
