@@ -63,8 +63,10 @@ It doesn't take long to grasp the following details:
 5. The tree is built from the application of the syntax rules required to match the input string to the start symbol.
 6. A child node that corresponds to a terminal symbol is a leaf node and is an `Rley::PTree::TerminalNode` instance.
 
-The advantage, of CST (parse trees) is that they can automatically be constructed.
+The advantage, of CST (parse trees) is that they can automatically be constructed.  
 On the downside, these tend to be lengthy and deeply nested.  
 Also, being derived directly from the rules, they are brittle to grammar changes.
+
+## On AST
 
 
