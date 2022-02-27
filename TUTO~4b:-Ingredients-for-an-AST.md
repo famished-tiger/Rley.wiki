@@ -72,11 +72,48 @@ An abstract syntax tree, is a custom tree data structure aimed to represent the 
 Semantic analysis covers topics such as type checking, name resolution, and other prepatory steps before the code generation (or execution).
 
 To simplify matters, an AST could be built from a parse tree (CST) with the following changes:
-1. Suppressing the nodes corresponding to separator and delimiter tokens
+1. Remove nodes corresponding to separator and delimiter tokens
 2. Replace node nesting due to recursive rules by arrays
 3. Remove unnecessary intermediate nodes
-3. Use custom tree nodes to represent key features of the language being parsed
+4. Use custom tree nodes to represent key features of the language being parsed
 
+### A CST to AST example
+Let's zoom-in a part of the previous parse tree:
+```
++-- expression
+    +-- keyval
+        +-- key
+        |   +-- simple-key
+        |       +-- UNQUOTED-KEY: 'title'
+        +-- EQUAL: '='
+        +-- val
+            +-- STRING: '"TOML Example"'
+```
+
+#### Remove nodes corresponding to separator and delimiter tokens
+The node corresponding to the equal sign (=) is useless: the equal sign was used to separate the key from its associated value in a key-value pair.
+But since both sides of the equal sign have their own node, there is no more need for a separator.
+
+#### Remove unnecessary intermediate nodes
+The node labelled `simple-key` can be dropped because it is redundant: an UNQUOTED-KEY terminal is one type of simple key.
+
+Thus our previous partial parse tree can be simplified to something like:
+
+```
++-- expression
+    +-- keyval
+        +-- key
+        |   +-- UNQUOTED-KEY: 'title'
+        +-- val
+            +-- STRING: '"TOML Example"'
+```
+
+But that's not the end of the story yet.
+
+#### Use custom tree nodes to represent key features of the language being parsed
+The concept of key-value pair is central in TOML, so it makes sense to create a dedicated node class.  
+This node class will have two child nodes: one for the key part, a second for the value part.  
+A specific node class has also the advantage to have specialized methods that can help in later phase, something that a generic off-the-shelf  `Rley::PTree::NonTerminalNode` cannot do.
 
 
 
