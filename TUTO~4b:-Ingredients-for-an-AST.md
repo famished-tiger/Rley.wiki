@@ -73,8 +73,11 @@ Semantic analysis covers topics such as type checking, name resolution, and othe
 
 To simplify matters, an AST could be built from a parse tree (CST) with the following changes:
 1. Suppressing the nodes corresponding to separator and delimiter tokens
-2. Removing unnecessary nesting
-3. Repla
+2. Replace node nesting due to recursive rules by arrays
+3. Remove unnecessary intermediate nodes
+3. Use custom tree nodes to represent key features of the language being parsed
+
+
 
 
 
