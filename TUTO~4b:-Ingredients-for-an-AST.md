@@ -64,9 +64,13 @@ It doesn't take long to grasp the following details:
 6. A child node that corresponds to a terminal symbol is a leaf node and is an `Rley::PTree::TerminalNode` instance.
 
 The advantage, of CST (parse trees) is that they can automatically be constructed.  
-On the downside, these tend to be lengthy and deeply nested.  
-Also, being derived directly from the rules, they are brittle to grammar changes.
+On the downside, these tend to be lengthy and deeply nested, making them unwieldy for subsequent processing.  
+Furthermore, being derived directly from the rules, they are brittle to grammar changes.
 
 ## On AST
+An abstract syntax tree, is a custom tree data structure aimed to represent the parse results in a convenient way for the semantic analysis phase.  
+Semantic analysis covers topics such as type checking, name resolution, and other prepatory steps before the code generation (or execution).
 
+Being a custom data structure, its contents varies largely on the purpose and the language at hand.
+Nevertheless, the AST 
 
