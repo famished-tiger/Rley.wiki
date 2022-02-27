@@ -116,5 +116,7 @@ This node class will have two child nodes: one for the key part, a second for th
 A specific node class has also the advantage to have specialized methods that can help in later phase, something that a generic off-the-shelf  `Rley::PTree::NonTerminalNode` cannot do.
 
 
+## The AST building blocks
 
+![TOML AST node class hierarchy](https://github.com/famished-tiger/Rley/blob/master/www/ast_classes.svg)
 
