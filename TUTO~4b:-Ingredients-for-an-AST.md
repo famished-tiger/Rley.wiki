@@ -71,6 +71,10 @@ Furthermore, being derived directly from the rules, they are brittle to grammar 
 An abstract syntax tree, is a custom tree data structure aimed to represent the parse results in a convenient way for the semantic analysis phase.  
 Semantic analysis covers topics such as type checking, name resolution, and other prepatory steps before the code generation (or execution).
 
-Being a custom data structure, its contents varies largely on the purpose and the language at hand.
-Nevertheless, the AST 
+To simplify matters, an AST could be built from a parse tree (CST) with the following changes:
+1. Suppressing the nodes corresponding to separator and delimiter tokens
+2. Removing unnecessary nesting
+3. Repla
+
+
 
