@@ -90,11 +90,11 @@ Let's zoom-in a part of the previous parse tree:
             +-- STRING: '"TOML Example"'
 ```
 
-#### Remove nodes corresponding to separator and delimiter tokens
+#### Step: Remove nodes corresponding to separator and delimiter tokens
 The node corresponding to the equal sign (=) is useless: the equal sign was used to separate the key from its associated value in a key-value pair.
-But since both sides of the equal sign have their own node, there is no more need for a separator.
+But since both sides of the equal sign have their own node, there is no more need for a separator node.
 
-#### Remove unnecessary intermediate nodes
+#### Step: Remove unnecessary intermediate nodes
 The node labelled `simple-key` can be dropped because it is redundant: an UNQUOTED-KEY terminal is one type of simple key.
 
 Thus our previous partial parse tree can be simplified to something like:
@@ -110,13 +110,13 @@ Thus our previous partial parse tree can be simplified to something like:
 
 But that's not the end of the story yet.
 
-#### Use custom tree nodes to represent key features of the language being parsed
+#### Step: Use custom tree nodes to represent key features of the language being parsed
 The concept of key-value pair is central in TOML, so it makes sense to create a dedicated node class.  
 This node class will have two child nodes: one for the key part, a second for the value part.  
 A specific node class has also the advantage to have specialized methods that can help in later phase, something that a generic off-the-shelf  `Rley::PTree::NonTerminalNode` cannot do.
 
 
 ## The AST building blocks
-
+The next class diagram lists the types of AST nodes and the relationships between these classes.
 ![TOML AST node class hierarchy](https://github.com/famished-tiger/Rley/blob/master/www/ast_classes.svg)
 
