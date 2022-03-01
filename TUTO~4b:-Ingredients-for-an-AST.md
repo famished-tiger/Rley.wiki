@@ -120,3 +120,6 @@ A specific node class has also the advantage to have specialized methods that ca
 The next class diagram lists the types of AST nodes and the relationships between these classes.
 ![TOML AST node class hierarchy](https://github.com/famished-tiger/Rley/blob/master/www/ast_classes.svg)
 
+The topmost class, the abstract class `TOMLASTNode` is the generalization of every node in an AST tree. Its immediate descendent, the `TOMLLiteralNode` and `CompositeNode` classes are worth mentioning:
+* A `TOMLLiteralNode` is used to implement a leaf node of an AST. Its `value` attribute is initialized with a TOML datatype value (e.g. a date-time offset) or a simple key (e.g. an unquoted key).
+* The `CompositeNode` class is a generalization of parent AST nodes. The class defines the attribute `subnodes` which refers to the child nodes. For instance, for an `TOMLArrayNode` its sub-nodes are the elements of the array.
