@@ -122,4 +122,26 @@ The next class diagram lists the types of AST nodes and the relationships betwee
 
 The topmost class, the abstract class `TOMLASTNode` is the generalization of every node in an AST tree. Its immediate descendent, the `TOMLLiteralNode` and `CompositeNode` classes are worth mentioning:
 * A `TOMLLiteralNode` is used to implement a leaf node of an AST. Its `value` attribute is initialized with a TOML datatype value (e.g. a date-time offset) or a simple key (e.g. an unquoted key).
-* The `CompositeNode` class is a generalization of parent AST nodes. The class defines the attribute `subnodes` which refers to the child nodes. For instance, for an `TOMLArrayNode` its sub-nodes are the elements of the array.
+* The `CompositeNode` class is a generalization of parent AST nodes. The class defines the attribute `subnodes` which refers to the child nodes. For instance, for an `TOMLArrayNode` its sub-nodes are the elements of the array.  
+
+All the concrete classes exhibits at least two methods: `to_text` and `accept`.
+While the purpose of the first method, `to_text`, is rather obvious: to emit a text representation of the node; the `accept` methods requires a little explanation.  
+This `accept` method is part of the [Visitor design pattern](https://en.wikipedia.org/wiki/Visitor_pattern) implementation.  
+Many interpreter or compiler require an ability to walk over the nodes of an AST, there the Visitor pattern becomes handy.  
+All the accept methods follows the same structure, therefore we'll list only one implementation:
+```ruby
+  # Implementation of TOMLTableNode#accept method
+  def accept(visitor)
+    visitor.visit_table_node(self)
+  end
+```
+In fact, each `accept` method boils down to a call to a `visit_xxxx` method, where the xxxx suffix is related to the name of the class hosting the accept method. The purpose of these `visit_xxxx` methods is to trigger the relevant behavior when visiting a 'xxxx' node. That's the essence of the Visitor pattern.
+
+But before visiting an AST, it might preferable to learn how Rley builds an AST.  
+That will be the subject of the next installment.
+
+
+
+
+
+
