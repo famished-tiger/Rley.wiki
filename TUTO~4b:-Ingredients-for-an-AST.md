@@ -135,7 +135,7 @@ All the accept methods follows the same structure, therefore we'll list only one
     visitor.visit_table_node(self)
   end
 ```
-In fact, each `accept` method boils down to a call to a `visit_xxxx` method, where the xxxx suffix is related to the name of the class hosting the accept method. The purpose of these `visit_xxxx` methods is to trigger the relevant behavior when visiting a 'xxxx' node. That's the essence of the Visitor pattern.
+In fact, each `accept` method boils down to a call to a `visit_xxxx` method, where the xxxx suffix is related to the name of the class hosting the accept method. The purpose of these `visit_xxxx` methods is to trigger the relevant behavior when visiting a 'xxxx' node. The visited node is passed as an argument to the `visit_xxxx` method (that's the `self` pseudo-veriable in the last code snippet).
 
 But before visiting an AST, it might preferable to learn how Rley builds an AST.  
 That will be the subject of the next installment.
