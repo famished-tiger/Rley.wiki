@@ -14,8 +14,14 @@ In the `toml_parser.rb` file one can spot the following lines:
       cfg.repr_builder = TOMLASTBuilder # Parse result will be an AST
     end
 ```
-It is through this configuration line, that the parser -more precisely, one `Rley::Engine` instance that will instantiate the builder-.
+It is through this configuration line, that the parser -more precisely, one `Rley::Engine` instance- will instantiate the builder-.
 
 ### When does Rley instantiate an ASTBuilder?
 Rley creates a builder object after it succeeded to **recognize** the input. Remark: by recognize, we mean that the input has been found to be conformant to grammar rules.  
+Just after the "recognize" phase, Rley traverses the raw parse results and for every grammar rule used used successfully in the parse process, a reduce method is called.
+
+### How are the reduce methods called?
+
+
+
 
