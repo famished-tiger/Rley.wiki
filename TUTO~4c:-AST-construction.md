@@ -42,7 +42,7 @@ Assume that the TOML input to parse is:
 ```toml
   title = "TOML Example"
 ```
-... with this [TOML grammar](https://github.com/famished-tiger/Rley/blob/master/tutorial/TOML/iter_4/toml_grammar.rb); then the bottom derivation:
+... with this [TOML grammar](https://github.com/famished-tiger/Rley/blob/master/tutorial/TOML/iter_4/toml_grammar.rb); then the bottom derivation is:
 
 | Sentential form           | Rule to apply              |
 |---------------------------|----------------------------|
