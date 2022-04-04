@@ -63,6 +63,13 @@ Notes:
 
 All this is encoded in the `TOMLASTBuilder#new_parent_node` method.
 
+### What are the argument of a reduce method?
+The `TOMLASTBuilder#new_parent_node` method calls the __reduce__ with four arguments:
+* First argument is a `Rley::Syntax::Production`, that is, an object that represents the syntax rule under consideration
+* Second argument is a `Rley::Lexical::TokenRange` object. It represents the indices of the first and last token from the input that are involved in the current rule application.
+* Third argument is an array of token objects that embodies the output of the tokenizer,
+* Fourth argument is an array of elements, each element corresponds to the parse result of a member of the right-hand side of the rule.
+
 
   
 
