@@ -44,17 +44,27 @@ Assume that the TOML input to parse is:
 ```
 ... with this [TOML grammar](https://github.com/famished-tiger/Rley/blob/master/tutorial/TOML/iter_4/toml_grammar.rb); then the bottom derivation is:
 
-| Sentential form           | Rule to apply              |
-|---------------------------|----------------------------|
-| UNQUOTED-KEY EQUAL STRING | val => STRING              |
-| UNQUOTED-KEY EQUAL val    | simple-key => UNQUOTED-KEY |
-| simple-key EQUAL val      | key => simple-key          | 
-| key EQUAL val             | keyval => key EQUAL val    |
-| keyval                    | expression => keyval       |
-| expression                | toml => expression*        |
-| toml                      |                            |
+| Sentential form           | Rule to apply              | Rule tag       | Reduce method            |
+|---------------------------|----------------------------|----------------|--------------------------|
+| UNQUOTED-KEY EQUAL STRING | val => STRING              | atomic_literal | reduce_atomic_literal    |       
+| UNQUOTED-KEY EQUAL val    | simple-key => UNQUOTED-KEY | atomic_literal | reduce_atomic_literal    |
+| simple-key EQUAL val      | key => simple-key          |                | First member is returned |
+| key EQUAL val             | keyval => key EQUAL val    | keyval         | reduce_keyval            |
+| keyval                    | expression => keyval       |                | First member is returned |
+| expression                | toml => expression*        | toml           | reduce_toml              |
+| toml                      |                            | N.A.           | N.A.                     |              
 
 
+Notes:
+* That multiple rules share the same tag value is perfectly OK: they'll call the same method.
+* That a rule has no tag is OK. In such a case, two default options are available:
+  If the right-hand side has only one member, then that member is returned.
+  If the right-hand side has more than one member, then a `Rley::PTree::NonTerminalNode` is created and the AST nodes corresponding to each member are added as children node.
+
+All this is encoded in the `TOMLASTBuilder#new_parent_node` method.
+
+
+  
 
 
 
